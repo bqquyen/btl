@@ -1,13 +1,6 @@
-// ============================================
-// CHINH.JS - TẬP TIN JAVASCRIPT CHÍNH
-// BookStore - Trang web bán sách
-// ============================================
-
-// Document Ready
+// Khi trang đã sẵn sàng, gọi lần lượt các hàm khởi tạo chức năng chính
 $(document).ready(function() {
     'use strict';
-
-    // Khởi tạo các thành phần
     khoiTaoGioHang();
     khoiTaoTheSach();
     khoiTaoBoLoc();
@@ -17,24 +10,16 @@ $(document).ready(function() {
     khoiTaoHieuUngCuon();
 });
 
-// ============================================
-// CHỨC NĂNG GIỎ HÀNG
-// ============================================
-
-/**
- * Khởi tạo chức năng giỏ hàng
- */
+// Hàm này khởi tạo các sự kiện cho giỏ hàng: thêm sản phẩm, xóa sản phẩm khỏi giỏ
 function khoiTaoGioHang() {
     const gioHang = layGioHang();
     capNhatSoLuongGio(gioHang.length);
-
     $(document).on('click', '.btn:contains("Thêm vào giỏ")', function() {
         const tieuDeSach = $(this).closest('.book-card').find('.card-title').text();
         const giaSach = $(this).closest('.book-card').find('.text-primary').first().text();
         themVaoGio(tieuDeSach, giaSach);
         hienThiThongBao('Thêm vào giỏ hàng thành công!', 'success');
     });
-
     $(document).on('click', '.btn-outline-danger', function() {
         $(this).closest('tr').fadeOut(300, function() {
             $(this).remove();
@@ -43,24 +28,18 @@ function khoiTaoGioHang() {
     });
 }
 
-/**
- * Lấy giỏ hàng từ localStorage
- */
+// Hàm này lấy dữ liệu giỏ hàng từ LocalStorage
 function layGioHang() {
     const gioHang = localStorage.getItem('bookstoreCart');
     return gioHang ? JSON.parse(gioHang) : [];
 }
 
-/**
- * Lưu giỏ hàng vào localStorage
- */
+// Hàm này lưu dữ liệu giỏ hàng xuống LocalStorage
 function luuGioHang(gioHang) {
     localStorage.setItem('bookstoreCart', JSON.stringify(gioHang));
 }
 
-/**
- * Thêm mục vào giỏ hàng
- */
+// Hàm này thêm một sản phẩm vào giỏ hàng với thông tin tiêu đề và giá
 function themVaoGio(tieuDe, gia) {
     const gioHang = layGioHang();
     const item = {
@@ -75,9 +54,7 @@ function themVaoGio(tieuDe, gia) {
     capNhatSoLuongGio(gioHang.length);
 }
 
-/**
- * Xóa mục khỏi giỏ hàng
- */
+// Hàm này xóa một sản phẩm khỏi giỏ hàng dựa vào ID
 function xoaKhoiGio(idItem) {
     let gioHang = layGioHang();
     gioHang = gioHang.filter(item => item.id !== idItem);
@@ -85,16 +62,12 @@ function xoaKhoiGio(idItem) {
     capNhatSoLuongGio(gioHang.length);
 }
 
-/**
- * Cập nhật số lượng trên badge giỏ hàng
- */
+// Hàm này cập nhật số lượng hiển thị trên badge giỏ hàng
 function capNhatSoLuongGio(dem) {
     $('.badge').text(dem);
 }
 
-/**
- * Tính tổng tiền giỏ hàng
- */
+// Hàm này tính tổng tiền của tất cả sản phẩm trong giỏ hàng từ các hàng trên bảng
 function tinhTongGioHang() {
     let tong = 0;
     $('tr').each(function() {
@@ -107,34 +80,23 @@ function tinhTongGioHang() {
     return tong;
 }
 
-// ============================================
-// CHỨC NĂNG SẢN PHẨM
-// ============================================
-
-/**
- * Khởi tạo tương tác thẻ sách
- */
+// Hàm này khởi tạo hiệu ứng hover cho thẻ sách và sự kiện click nút xem chi tiết
 function khoiTaoTheSach() {
     $(document).on('mouseenter', '.book-card', function() {
         $(this).animate({
             opacity: 0.95
         }, 200);
     });
-
     $(document).on('mouseleave', '.book-card', function() {
         $(this).animate({
             opacity: 1
         }, 200);
     });
-
     $(document).on('click', '.btn:contains("Xem chi tiết")', function() {
-        // Link handled by href
     });
 }
 
-/**
- * Hiển thị đánh giá sản phẩm
- */
+// Hàm này hiển thị đánh giá dạng sao dựa trên số điểm đầu vào (từ 0 đến 5)
 function hienThiDanhGia(diemDanhGia) {
     let sao = '';
     for (let i = 0; i < 5; i++) {
@@ -149,58 +111,38 @@ function hienThiDanhGia(diemDanhGia) {
     return sao;
 }
 
-// ============================================
-// CHỨC NĂNG BỘ LỌC
-// ============================================
-
-/**
- * Khởi tạo chức năng bộ lọc
- */
+// Hàm này khởi tạo các sự kiện cho bộ lọc sản phẩm: checkbox, thanh kéo, dropdown sắp xếp
 function khoiTaoBoLoc() {
     $(document).on('change', '.form-check-input', function() {
         apDungBoLoc();
     });
-
     $(document).on('change', '.form-range', function() {
         apDungBoLoc();
     });
-
     $(document).on('change', '.form-select', function() {
         sapXepSanPham($(this).val());
     });
 }
 
-/**
- * Áp dụng bộ lọc lên sản phẩm
- */
+// Hàm này áp dụng bộ lọc dựa trên thể loại và giá đã chọn, sau đó ghi log
 function apDungBoLoc() {
     const cacTheLoaiDaChon = [];
     const giaMax = $('.form-range').val();
-
     $('.form-check-input:checked').each(function() {
         cacTheLoaiDaChon.push($(this).attr('id'));
     });
-
     console.log('Filters applied:', {
         categories: cacTheLoaiDaChon,
         maxPrice: giaMax
     });
 }
 
-/**
- * Sắp xếp sản phẩm
- */
+// Hàm này sắp xếp sản phẩm theo tiêu chí được chọn và ghi log
 function sapXepSanPham(sapXepTheo) {
     console.log('Sorting by:', sapXepTheo);
 }
 
-// ============================================
-// CHỨC NĂNG TÌM KIẾM
-// ============================================
-
-/**
- * Khởi tạo ô tìm kiếm
- */
+// Hàm này khởi tạo sự kiện tìm kiếm: kiểm tra form submit và nhập liệu
 function khoiTaoOtimKiem() {
     $(document).on('submit', 'form', function(e) {
         const tuTimKiem = $(this).find('input[type="search"]').val();
@@ -209,22 +151,14 @@ function khoiTaoOtimKiem() {
             hienThiThongBao('Vui lòng nhập từ khóa tìm kiếm', 'warning');
         }
     });
-
     $(document).on('keyup', 'input[type="search"]', function() {
         const tuKhoa = $(this).val();
         if (tuKhoa.length > 2) {
-            // Autocomplete logic here
         }
     });
 }
 
-// ============================================
-// CHỨC NĂNG NÚT SỐ LƯỢNG
-// ============================================
-
-/**
- * Khởi tạo nút điều chỉnh số lượng
- */
+// Hàm này khởi tạo các nút tăng/giảm số lượng sản phẩm trong giỏ hàng
 function khoiTaoNutSoLuong() {
     $(document).on('click', 'button:contains("−")', function() {
         const input = $(this).parent().find('input');
@@ -234,14 +168,12 @@ function khoiTaoNutSoLuong() {
             capNhatHienThiGio();
         }
     });
-
     $(document).on('click', 'button:contains("+")', function() {
         const input = $(this).parent().find('input');
         let giaTri = parseInt(input.val());
         input.val(giaTri + 1);
         capNhatHienThiGio();
     });
-
     $(document).on('change', '.input-group input[type="number"]', function() {
         let giaTri = parseInt($(this).val());
         if (isNaN(giaTri) || giaTri < 1) {
@@ -254,26 +186,17 @@ function khoiTaoNutSoLuong() {
     });
 }
 
-/**
- * Cập nhật hiển thị giỏ hàng (tổng tiền)
- */
+// Hàm này cập nhật tổng tiền hiển thị trong giỏ hàng sau khi thay đổi số lượng
 function capNhatHienThiGio() {
     const tong = tinhTongGioHang();
     $('.h4.text-primary').text(tong.toLocaleString('vi-VN') + ' VNĐ');
 }
 
-// ============================================
-// CHỨC NĂNG YÊU THÍCH
-// ============================================
-
-/**
- * Khởi tạo chức năng yêu thích
- */
+// Hàm này khởi tạo sự kiện thêm/xóa yêu thích cho nút yêu thích
 function khoiTaoYeuThich() {
     $(document).on('click', '.btn-outline-secondary:contains("Yêu thích")', function() {
         $(this).toggleClass('btn-outline-secondary btn-danger');
         const tieuDeSach = $(this).closest('.book-card').find('.card-title').text();
-        
         if ($(this).hasClass('btn-danger')) {
             themVaoYeuThich(tieuDeSach);
             hienThiThongBao('Thêm vào danh sách yêu thích!', 'success');
@@ -284,9 +207,7 @@ function khoiTaoYeuThich() {
     });
 }
 
-/**
- * Thêm vào yêu thích
- */
+// Hàm này thêm một sản phẩm vào danh sách yêu thích trong LocalStorage
 function themVaoYeuThich(tieuDe) {
     let dsYeuThich = localStorage.getItem('wishlist') || '[]';
     dsYeuThich = JSON.parse(dsYeuThich);
@@ -296,9 +217,7 @@ function themVaoYeuThich(tieuDe) {
     }
 }
 
-/**
- * Xóa khỏi yêu thích
- */
+// Hàm này xóa một sản phẩm khỏi danh sách yêu thích trong LocalStorage
 function xoaKhoiYeuThich(tieuDe) {
     let dsYeuThich = localStorage.getItem('wishlist') || '[]';
     dsYeuThich = JSON.parse(dsYeuThich);
@@ -306,13 +225,7 @@ function xoaKhoiYeuThich(tieuDe) {
     localStorage.setItem('wishlist', JSON.stringify(dsYeuThich));
 }
 
-// ============================================
-// CHỨC NĂNG THÔNG BÁO
-// ============================================
-
-/**
- * Hiển thị thông báo
- */
+// Hàm này hiển thị thông báo dạng alert popup ở góc phải màn hình
 function hienThiThongBao(tinNhan, loai = 'info') {
     const classThongBao = {
         'success': 'alert-success',
@@ -320,16 +233,13 @@ function hienThiThongBao(tinNhan, loai = 'info') {
         'warning': 'alert-warning',
         'info': 'alert-info'
     };
-
     const $thongBao = $(`
         <div class="alert ${classThongBao[loai]} alert-dismissible fade show" role="alert" style="position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px;">
             ${tinNhan}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     `);
-
     $('body').append($thongBao);
-
     setTimeout(() => {
         $thongBao.fadeOut(300, function() {
             $(this).remove();
@@ -337,13 +247,7 @@ function hienThiThongBao(tinNhan, loai = 'info') {
     }, 4000);
 }
 
-// ============================================
-// CHỨC NĂNG HIỆU ỨNG CUỘN
-// ============================================
-
-/**
- * Khởi tạo hiệu ứng cuộn
- */
+// Hàm này khởi tạo hiệu ứng cuộn trang: nút cuộn lên đầu và hiệu ứng fadeIn cho thẻ sách
 function khoiTaoHieuUngCuon() {
     $(window).on('scroll', function() {
         if ($(this).scrollTop() > 300) {
@@ -358,11 +262,9 @@ function khoiTaoHieuUngCuon() {
             $('.scroll-to-top').remove();
         }
     });
-
     $(document).on('click', '.scroll-to-top', function() {
         $('html, body').animate({scrollTop: 0}, 300);
     });
-
     $(window).on('scroll', function() {
         $('.book-card').each(function() {
             if (laPhanTuTrongViewport(this)) {
@@ -372,9 +274,7 @@ function khoiTaoHieuUngCuon() {
     });
 }
 
-/**
- * Kiểm tra phần tử có trong viewport không
- */
+// Hàm này kiểm tra xem một phần tử HTML có nằm trong vùng nhìn thấy của trình duyệt không
 function laPhanTuTrongViewport(el) {
     const rect = el.getBoundingClientRect();
     return (
@@ -385,29 +285,19 @@ function laPhanTuTrongViewport(el) {
     );
 }
 
-// ============================================
-// CHỨC NĂNG KIỂM TRA FORM
-// ============================================
-
-/**
- * Kiểm tra email hợp lệ
- */
+// Hàm này kiểm tra định dạng email có hợp lệ không
 function kiemTraEmail(email) {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(email);
 }
 
-/**
- * Kiểm tra số điện thoại (Việt Nam)
- */
+// Hàm này kiểm tra định dạng số điện thoại Việt Nam (bắt đầu bằng 0 hoặc +84)
 function kiemTraDienThoai(dienThoai) {
     const re = /^(0|\+84)[0-9]{9,10}$/;
     return re.test(dienThoai);
 }
 
-/**
- * Kiểm tra form
- */
+// Hàm này kiểm tra tất cả các trường input, textarea, select trong một form có được điền đầy đủ không
 function kiemTraForm(idForm) {
     let hopLe = true;
     $(`#${idForm}`).find('input, textarea, select').each(function() {
@@ -421,22 +311,13 @@ function kiemTraForm(idForm) {
     return hopLe;
 }
 
-/**
- * Kiểm tra mật khẩu mạnh
- */
+// Hàm này kiểm tra độ mạnh của mật khẩu: có chữ hoa, chữ thường, số và tối thiểu 8 ký tự
 function kiemTraMatKhau(matKhau) {
-    // Ít nhất 8 ký tự, có chữ hoa, chữ thường và số
     const re = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
     return re.test(matKhau);
 }
 
-// ============================================
-// HÀM TIỆN ÍCH
-// ============================================
-
-/**
- * Định dạng tiền tệ VND
- */
+// Hàm này định dạng số tiền thành chuẩn tiền tệ Việt Nam (VND)
 function dinhDangTien(soTien) {
     return new Intl.NumberFormat('vi-VN', {
         style: 'currency',
@@ -444,9 +325,7 @@ function dinhDangTien(soTien) {
     }).format(soTien);
 }
 
-/**
- * Hàm debounce
- */
+// Hàm này tạo một phiên bản debounce của hàm được truyền vào, giúp trì hoãn thực thi
 function debounce(func, thoiGianCho) {
     let timeout;
     return function thucThi(...args) {
@@ -459,76 +338,53 @@ function debounce(func, thoiGianCho) {
     };
 }
 
-/**
- * Kiểm tra thiết bị di động
- */
+// Hàm này kiểm tra xem thiết bị hiện tại có phải là thiết bị di động không
 function laThietBiDiDong() {
     return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 }
 
-/**
- * Lấy tham số từ URL
- */
+// Hàm này lấy giá trị của một tham số từ URL hiện tại
 function layThamSoUrl(thongSo) {
     const urlParams = new URLSearchParams(window.location.search);
     return urlParams.get(thongSo);
 }
 
-/**
- * Lưu tùy chọn người dùng
- */
+// Hàm này lưu một tùy chọn xuống LocalStorage với tiền tố "pref_"
 function luuTuyChon(khoa, giaTri) {
     localStorage.setItem(`pref_${khoa}`, JSON.stringify(giaTri));
 }
 
-/**
- * Lấy tùy chọn người dùng
- */
+// Hàm này lấy một tùy chọn từ LocalStorage dựa vào tên khóa
 function layTuyChon(khoa) {
     const giaTri = localStorage.getItem(`pref_${khoa}`);
     return giaTri ? JSON.parse(giaTri) : null;
 }
 
-// ============================================
-// CHỨC NĂNG PHÂN TÍCH
-// ============================================
-
-/**
- * Theo dõi lượt xem sản phẩm
- */
+// Hàm này theo dõi sự kiện xem sản phẩm và ghi log
 function theoDoiXemSanPham(idSanPham) {
     console.log('Product viewed:', idSanPham);
 }
 
-/**
- * Theo dõi sự kiện giỏ hàng
- */
+// Hàm này theo dõi sự kiện thao tác với giỏ hàng (thêm/xóa) và ghi log
 function theoDoiSuKienGio(hanhDong, idSanPham) {
     console.log('Cart event:', hanhDong, idSanPham);
 }
 
-/**
- * Theo dõi lượt xem trang
- */
+// Hàm này theo dõi sự kiện xem trang và ghi log
 function theoDoiXemTrang(trang) {
     console.log('Page viewed:', trang);
 }
 
-// ============================================
-// XỬ LÝ LỖI
-// ============================================
-
+// Xử lý lỗi AJAX toàn cục: hiển thị thông báo lỗi cho người dùng
 $(document).ajaxError(function(event, jqxhr, settings, thrownError) {
     hienThiThongBao('Có lỗi xảy ra. Vui lòng thử lại!', 'error');
     console.error('AJAX Error:', thrownError);
 });
 
+// Lắng nghe lỗi JavaScript toàn cục và ghi log
 window.addEventListener('error', function(e) {
     console.error('Global error:', e.error);
 });
 
-// ============================================
-// KHỞI TẠO
-// ============================================
-
+// Thông báo ứng dụng đã tải thành công
 console.log('BookStore application loaded successfully');

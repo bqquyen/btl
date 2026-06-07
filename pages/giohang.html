@@ -7,7 +7,7 @@
     <link rel="icon" href="../images/logos/logo.png" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="../css/kieudang.css">
+    <link rel="stylesheet" href="../css/kieudang.css?v=1780848998">
 </head>
 <body>
 <script>
@@ -15,6 +15,7 @@
     if (localStorage.getItem('nhasachmay_darkmode') === 'true') {
         document.body.classList.add('dark-mode');
     }
+    document.body.classList.add('initialized');
 })();
 </script>
 <div class="page-loader"><div class="loader-spinner"></div></div>
@@ -125,7 +126,9 @@
 <script src="../js/data.js"></script>
 <script src="../js/app.js"></script>
 <script>
+// Khi trang giỏ hàng đã sẵn sàng, hiển thị danh sách sản phẩm và thiết lập các sự kiện
 $(document).ready(function() {
+    // Gọi hàm hiển thị danh sách sản phẩm trong giỏ hàng
     renderCart();
     
     function renderCart() {
@@ -176,7 +179,7 @@ $(document).ready(function() {
         $('#tongCong').text(dinh_dang_tien(tong + phiVanChuyen));
     }
     
-    // Quantity - decrease
+    // Xử lý sự kiện nút giảm số lượng sản phẩm
     $(document).on('click', '.cart-dec', function() {
         const id = parseInt($(this).data('id'));
         const gio = lay_gio_hang();
@@ -187,7 +190,7 @@ $(document).ready(function() {
         }
     });
     
-    // Quantity - increase
+    // Xử lý sự kiện nút tăng số lượng sản phẩm
     $(document).on('click', '.cart-inc', function() {
         const id = parseInt($(this).data('id'));
         const gio = lay_gio_hang();
@@ -198,7 +201,7 @@ $(document).ready(function() {
         }
     });
     
-    // Quantity input change
+    // Xử lý sự kiện thay đổi số lượng trực tiếp từ ô input
     $(document).on('change', '.cart-qty-input', function() {
         const id = parseInt($(this).data('id'));
         let v = parseInt($(this).val());
@@ -208,7 +211,7 @@ $(document).ready(function() {
         renderCart();
     });
     
-    // Remove item
+    // Xử lý sự kiện xóa một sản phẩm khỏi giỏ hàng
     $(document).on('click', '.cart-remove', function() {
         const id = parseInt($(this).data('id'));
         xoa_khoi_gio(id);
@@ -216,7 +219,7 @@ $(document).ready(function() {
         hien_thi_toast('info', 'Đã xóa', 'Sản phẩm đã được xóa khỏi giỏ hàng.');
     });
     
-    // Clear cart
+    // Xử lý sự kiện xóa toàn bộ giỏ hàng sau khi xác nhận
     $('#btnXoaGio').click(function() {
         if (lay_gio_hang().length === 0) return;
         if (confirm('Xóa tất cả sản phẩm trong giỏ hàng?')) {
@@ -227,7 +230,7 @@ $(document).ready(function() {
         }
     });
     
-    // Checkout
+    // Xử lý sự kiện thanh toán: kiểm tra giỏ hàng trống và chuyển đến trang thanh toán
     $('#btnThanhToan').click(function() {
         if (lay_gio_hang().length === 0) {
             hien_thi_toast('warning', 'Giỏ hàng trống', 'Vui lòng thêm sản phẩm trước khi thanh toán.');

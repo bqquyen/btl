@@ -7,7 +7,7 @@
     <link rel="icon" href="../images/logos/logo.png" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="../css/kieudang.css">
+    <link rel="stylesheet" href="../css/kieudang.css?v=1780848998">
 </head>
 <body>
 <script>
@@ -15,6 +15,7 @@
     if (localStorage.getItem('nhasachmay_darkmode') === 'true') {
         document.body.classList.add('dark-mode');
     }
+    document.body.classList.add('initialized');
 })();
 </script>
 <div class="page-loader"><div class="loader-spinner"></div></div>
@@ -85,7 +86,7 @@
                 <div class="col-12 text-center py-5"><div class="spinner" style="margin:0 auto;"></div></div>
             </div>
             <div class="mt-5">
-                <div class="section-header"><div class="section-header-left"><div class="section-icon"><i class="bi bi-book"></i></div><div><h2>Sách Liên Quan</h2><p>Có thể bạn cũng thích</p></div></div></div>
+                <div class="section-header"><div class="section-header-left"><div><h2>Sách Liên Quan</h2><p>Có thể bạn cũng thích</p></div></div></div>
                 <div class="product-grid" id="sachLienQuan"><div class="spinner" style="grid-column:1/-1;"></div></div>
             </div>
         </div>
@@ -129,18 +130,16 @@ $(document).ready(function() {
     
     const html = `
         <div class="col-md-5 mb-4">
-            <div class="detail-image-wrap">
-                <div style="width:100%;padding-top:150%;background:var(--gray-200);border-radius:var(--radius-lg);position:relative;overflow:hidden;">
-                    <img src="${lay_anh(sach.anh)}" alt="${sach.tieu_de}" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;padding:12px;">
-                </div>
-                ${sach.moi ? '<span class="product-badge new" style="position:absolute;top:16px;left:16px;font-size:0.8rem;padding:6px 14px;">MỚI</span>' : ''}
-                ${sach.ban_chay ? '<span class="product-badge hot" style="position:absolute;top:16px;right:16px;font-size:0.8rem;padding:6px 14px;">BÁN CHẠY</span>' : ''}
+            <div class="detail-image-wrap" style="position:relative;background:var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;">
+                <img src="${lay_anh(sach.anh)}" alt="${sach.tieu_de}" style="width:100%;height:auto;display:block;">
+                ${sach.moi ? '<span class="product-badge new" style="position:absolute;top:8px;left:8px;font-size:0.75rem;padding:4px 10px;z-index:5;color:#ffffff !important;">MỚI</span>' : ''}
+                ${sach.ban_chay ? '<span class="product-badge hot" style="position:absolute;top:8px;right:8px;font-size:0.75rem;padding:4px 10px;z-index:5;color:#ffffff !important;">BÁN CHẠY</span>' : ''}
             </div>
         </div>
         <div class="col-md-7">
             <span class="product-category" style="font-size:0.8rem;">${sach.the_loai}</span>
-            <h1 class="fw-bold" style="font-size:1.6rem;color:var(--blue-800);margin-bottom:8px;">${sach.tieu_de}</h1>
-            <p style="color:var(--gray-500);font-size:0.95rem;margin-bottom:12px;">Tác giả: <strong style="color:var(--gray-700);">${sach.tac_gia}</strong></p>
+            <h1 class="fw-bold detail-book-title" style="font-size:1.6rem;margin-bottom:8px;">${sach.tieu_de}</h1>
+            <p class="detail-author" style="font-size:0.95rem;margin-bottom:12px;">Tác giả: <strong>${sach.tac_gia}</strong></p>
             <div class="product-rating mb-3" style="font-size:1rem;">
                 <span class="stars" style="font-size:1.2rem;">${sao}</span>
                 <span class="reviews">(${sach.danh_gia_so} đánh giá)</span>
@@ -151,10 +150,13 @@ $(document).ready(function() {
             </div>
             <p style="color:var(--gray-600);line-height:1.7;margin-bottom:20px;font-size:0.92rem;">${sach.mo_ta}</p>
             <div class="d-flex align-items-center gap-3 mb-4">
-                <div class="cart-qty">
-                    <button id="btnGiamSL">−</button>
-                    <input type="number" id="soLuongMua" value="1" min="1" max="99">
-                    <button id="btnTangSL">+</button>
+                <div class="d-flex align-items-center gap-2">
+                    <label class="fw-medium detail-qty-label" style="font-size:0.9rem;">Số lượng:</label>
+                    <div class="cart-qty">
+                        <button type="button" id="btnGiamSL">−</button>
+                        <input type="number" id="soLuongMua" class="cart-qty-input" value="1" min="1" max="99">
+                        <button type="button" id="btnTangSL">+</button>
+                    </div>
                 </div>
                 <button class="btn btn-orange btn-lg" id="btnMuaNgay" style="padding:12px 28px;"><i class="bi bi-lightning-fill"></i> Mua ngay</button>
             </div>
@@ -172,36 +174,36 @@ $(document).ready(function() {
     
     $('#chiTietSach').html(html);
     
-    // Quantity controls
+    // Xử lý các nút tăng/giảm số lượng sản phẩm
     $('#btnGiamSL').click(function() {
-        let sl = parseInt($('#soLuongMua').val());
-        if (sl > 1) $('#soLuongMua').val(sl - 1);
+        let v = parseInt($('#soLuongMua').val()) || 1;
+        if (v > 1) $('#soLuongMua').val(v - 1);
     });
     $('#btnTangSL').click(function() {
-        let sl = parseInt($('#soLuongMua').val());
-        if (sl < 99) $('#soLuongMua').val(sl + 1);
+        let v = parseInt($('#soLuongMua').val()) || 1;
+        if (v < 99) $('#soLuongMua').val(v + 1);
     });
-    $('#soLuongMua').change(function() {
+    $('#soLuongMua').on('change input', function() {
         let v = parseInt($(this).val());
         if (isNaN(v) || v < 1) v = 1;
         if (v > 99) v = 99;
         $(this).val(v);
     });
     
-    // Add to cart
+    // Xử lý sự kiện thêm sản phẩm vào giỏ hàng
     $('#btnThemGio').click(function() {
         const sl = parseInt($('#soLuongMua').val());
         them_vao_gio(sach.id, sl);
     });
     
-    // Buy now
+    // Xử lý sự kiện mua ngay: thêm vào giỏ và chuyển đến trang thanh toán
     $('#btnMuaNgay').click(function() {
         const sl = parseInt($('#soLuongMua').val());
         them_vao_gio(sach.id, sl);
         setTimeout(() => window.location.href = 'giohang.html', 500);
     });
     
-    // Wishlist toggle
+    // Xử lý sự kiện thêm/bỏ yêu thích cho sản phẩm
     $('#btnYeuThich').click(function() {
         const $btn = $(this);
         if (da_yeu_thich(sach.id)) {
@@ -213,13 +215,15 @@ $(document).ready(function() {
         }
     });
     
-    // Related books
+    // Lọc và hiển thị danh sách sách liên quan cùng thể loại (loại trừ sách hiện tại)
     const lienQuan = DU_LIEU_SACH.filter(s => s.the_loai === sach.the_loai && s.id !== sach.id).slice(0, 5);
     hien_thi_danh_sach_sach(lienQuan, '#sachLienQuan');
 });
 </script>
 <style>
 .detail-image-wrap { position: relative; }
+.detail-qty-label { font-size:0.9rem; color: var(--gray-700); }
+body.dark-mode .detail-qty-label { color: #c0d0f0; }
 </style>
 </body>
 </html>

@@ -8,7 +8,7 @@
     <link rel="icon" href="images/logos/logo.png" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="css/kieudang.css">
+    <link rel="stylesheet" href="css/kieudang.css?v=1780848998">
 </head>
 <body>
 <script>
@@ -345,7 +345,8 @@
     <script src="js/app.js"></script>
     <script>
         $(document).ready(function() {
-            // ======== Banner Carousel (Track sliding - infinite loop) ========
+            // Khởi tạo banner carousel với hiệu ứng trượt vô hạn (infinite loop), chuyển động mượt mà hơn
+            // Biến lưu chỉ số slide hiện tại, các phần tử banner, và thời gian chuyển đổi
             let currentSlide = 0;
             const $track = $('#bannerTrack');
             const slides = $('.banner-slide');
@@ -353,21 +354,24 @@
             const totalSlides = slides.length;
             let bannerInterval;
             let isJumping = false;
+            const TRANSITION_DURATION = 500; // Thời gian chuyển slide: 500ms - chuyển nhanh và mượt
+            const INTERVAL_MS = 3000; // Tự động chạy sau mỗi 3 giây
             
-            // Clone first and last slide for infinite loop
+            // Set transition ngay từ đầu cho banner
+            $track.css('transition', 'transform ' + TRANSITION_DURATION + 'ms cubic-bezier(0.25, 0.1, 0.25, 1)');
+            
+            // Nhân bản slide đầu tiên và cuối cùng để tạo hiệu ứng vòng lặp vô hạn mượt mà
             $track.prepend(slides.last().clone());
             $track.append(slides.first().clone());
             
             function applyBrightness(activeIndex) {
-                // Tất cả slides trong track (gồm cả clone)
                 var all = $track.find('.banner-slide');
                 all.each(function(i) {
                     var $img = $(this).find('.banner-bg img');
-                    // Slide thật index = activeIndex + 1 (vì clone đầu)
                     if (i === activeIndex + 1) {
-                        $img.css('filter', 'brightness(1) saturate(1)');
+                        $img.css({ filter: 'brightness(1) saturate(1)', transition: 'filter 0.4s ease' });
                     } else {
-                        $img.css('filter', 'brightness(0.45) saturate(0.7)');
+                        $img.css({ filter: 'brightness(0.45) saturate(0.7)', transition: 'filter 0.4s ease' });
                     }
                 });
             }
@@ -383,7 +387,7 @@
                     $track.css('transition', 'none');
                     $track.css('transform', 'translateX(' + shift + '%)');
                     $track[0].offsetHeight; // force reflow
-                    $track.css('transition', '');
+                    $track.css('transition', 'transform ' + TRANSITION_DURATION + 'ms cubic-bezier(0.25, 0.1, 0.25, 1)');
                 } else {
                     $track.css('transform', 'translateX(' + shift + '%)');
                 }
@@ -399,8 +403,9 @@
                 var next = currentSlide + 1;
                 if (next >= totalSlides) {
                     isJumping = true;
-                    // Trượt đến clone banner 0 ở cuối
+                    // Trượt đến clone ở cuối
                     var shift = 20 - ((next + 1) * 60);
+                    $track.css('transition', 'transform ' + TRANSITION_DURATION + 'ms cubic-bezier(0.25, 0.1, 0.25, 1)');
                     $track.css('transform', 'translateX(' + shift + '%)');
                     slides.removeClass('active').eq(0).addClass('active');
                     dots.removeClass('active').eq(0).addClass('active');
@@ -409,7 +414,7 @@
                     setTimeout(function() {
                         goToSlide(0, false);
                         isJumping = false;
-                    }, 750);
+                    }, TRANSITION_DURATION);
                 } else {
                     goToSlide(next);
                 }
@@ -420,8 +425,8 @@
                 var prev = currentSlide - 1;
                 if (prev < 0) {
                     isJumping = true;
-                    // Trượt đến clone banner cuối ở đầu
                     var shift = 20 - ((prev + 1) * 60);
+                    $track.css('transition', 'transform ' + TRANSITION_DURATION + 'ms cubic-bezier(0.25, 0.1, 0.25, 1)');
                     $track.css('transform', 'translateX(' + shift + '%)');
                     slides.removeClass('active').eq(totalSlides - 1).addClass('active');
                     dots.removeClass('active').eq(totalSlides - 1).addClass('active');
@@ -430,13 +435,13 @@
                     setTimeout(function() {
                         goToSlide(totalSlides - 1, false);
                         isJumping = false;
-                    }, 750);
+                    }, TRANSITION_DURATION);
                 } else {
                     goToSlide(prev);
                 }
             }
             
-            function startBanner() { stopBanner(); bannerInterval = setInterval(nextSlide, 4000); }
+            function startBanner() { stopBanner(); bannerInterval = setInterval(nextSlide, INTERVAL_MS); }
             function stopBanner() { if (bannerInterval) { clearInterval(bannerInterval); bannerInterval = null; } }
             
             $('.banner-next').click(function() { stopBanner(); nextSlide(); startBanner(); });
@@ -447,8 +452,15 @@
             // Init at slide 0
             goToSlide(0, false);
             startBanner();
+            
+            // Tiền tải (preload) tất cả ảnh banner để chuyển slide mượt hơn
+            var preloadImages = [];
+            $('.banner-slide').each(function() {
+                var src = $(this).find('img').attr('src');
+                if (src) { var img = new Image(); img.src = src; preloadImages.push(img); }
+            });
 
-            // ======== Click banner to navigate ========
+            // Xử lý sự kiện click vào banner để chuyển hướng đến đường dẫn tương ứng
             $('.banner-slide').on('click', function() {
                 const url = $(this).data('url');
                 if (url) {
@@ -456,7 +468,7 @@
                 }
             });
 
-            // ======== Product Carousels ========
+            // Khởi tạo các carousel sản phẩm ở các danh mục khác nhau
             const tatCaSach = DU_LIEU_SACH;
 
             // Load products into horizontal tracks
@@ -465,7 +477,7 @@
             hien_thi_danh_sach_sach_track(tatCaSach.filter(s => s.the_loai === 'Light Novel').slice(0, 10), '#lightNovelNoiBatTrack');
             hien_thi_danh_sach_sach_track(tatCaSach.filter(s => s.the_loai === 'Kỹ năng sống' || s.the_loai === 'Kinh tế').slice(0, 10), '#kyNangYeuThichTrack');
 
-            // Auto-play function for horizontal carousels
+            // Hàm tự động chạy carousel ngang, cuộn tự động sau một khoảng thời gian nhất định
             function startTrackAutoPlay(trackId, interval_ms) {
                 const $track = $(trackId);
                 if (!$track.length || $track.children().length === 0) return null;
@@ -512,7 +524,7 @@
                 $track.animate({ scrollLeft: $track.scrollLeft() + (isPrev ? -amt : amt) }, 500);
             });
 
-            // ======== News Section ========
+            // Hiển thị danh sách tin tức mới nhất (3 bài đầu tiên) lên trang chủ
             let htmlTin = '';
             DU_LIEU_TIN_TUC.slice(0, 3).forEach(bv => {
                 htmlTin += '<div class="col-md-4"><div class="news-card" onclick="window.location.href=\'pages/tin-tuc.html?id='+bv.id+'\'"><div class="news-card-image"><img src="'+lay_anh(bv.anh)+'" alt="'+bv.tieu_de+'" style="width:100%;height:200px;object-fit:cover;display:block;"><span class="news-date">'+bv.ngay+'</span></div><div class="news-card-content"><h3>'+bv.tieu_de+'</h3><p>'+bv.tom_tat+'</p><span class="news-read-more">Đọc tiếp <i class="bi bi-arrow-right"></i></span></div></div></div>';

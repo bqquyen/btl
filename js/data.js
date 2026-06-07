@@ -1,12 +1,11 @@
-// Hàm lấy đường dẫn ảnh đúng (tự thêm tiền tố ../ nếu đang ở thư mục pages/)
+// Hàm này lấy đường dẫn đầy đủ của ảnh bằng cách ghép tiền tố (đường dẫn gốc) với đường dẫn tương đối
 function lay_anh(duong_dan) {
     var tien_to = (typeof DUONG_DAN_GOC !== 'undefined') ? DUONG_DAN_GOC : '';
     return tien_to + duong_dan;
 }
 
-// Dữ liệu tất cả sách
+// Danh sách dữ liệu tất cả các cuốn sách trong cửa hàng, mỗi sách có: ID, tiêu đề, tác giả, thể loại, giá, đánh giá, ảnh, mô tả
 const DU_LIEU_SACH = [
-    // ---------- MANGA (10 cuốn) ----------
     {
         id: 1,
         tieu_de: 'Chainsaw Man - Tập 1',
@@ -147,8 +146,6 @@ const DU_LIEU_SACH = [
         ban_chay: false,
         mo_ta: 'Light Yagami nhặt được cuốn sổ tử thần có khả năng giết người chỉ bằng cách viết tên vào đó.'
     },
-
-    // ---------- LIGHT NOVEL (7 cuốn) ----------
     {
         id: 11,
         tieu_de: 'Re:Zero - Tập 1',
@@ -247,8 +244,6 @@ const DU_LIEU_SACH = [
         ban_chay: true,
         mo_ta: 'Satoru Mikami chết và tái sinh thành slime, xây dựng quốc gia mới.'
     },
-
-    // ---------- VĂN HỌC (7 cuốn) ----------
     {
         id: 18,
         tieu_de: 'Nhà giả kim',
@@ -347,8 +342,6 @@ const DU_LIEU_SACH = [
         ban_chay: true,
         mo_ta: 'Cuốn sách kinh điển về nghệ thuật giao tiếp và chiếm cảm tình.'
     },
-
-    // ---------- KỸ NĂNG SỐNG (5 cuốn) ----------
     {
         id: 25,
         tieu_de: '7 thói quen của người thành đạt',
@@ -419,8 +412,6 @@ const DU_LIEU_SACH = [
         ban_chay: false,
         mo_ta: 'Giải mã khoa học đằng sau thói quen và cách thay đổi chúng.'
     },
-
-    // ---------- KINH TẾ (5 cuốn) ----------
     {
         id: 30,
         tieu_de: 'Cha giàu cha nghèo',
@@ -493,7 +484,7 @@ const DU_LIEU_SACH = [
     }
 ];
 
-// Dữ liệu banner quảng cáo
+// Danh sách dữ liệu banner quảng cáo cho slider trang chủ
 const DU_LIEU_BANNER = [
     {
         id: 1,
@@ -521,7 +512,7 @@ const DU_LIEU_BANNER = [
     }
 ];
 
-// Dữ liệu tin tức
+// Danh sách dữ liệu tin tức và bài viết review sách
 const DU_LIEU_TIN_TUC = [
     {
         id: 1,

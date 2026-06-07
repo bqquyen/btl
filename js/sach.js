@@ -1,17 +1,13 @@
-// ============================================
-// SACH.JS - DỮ LIỆU SÁCH
-// ============================================
-
+// Khi trang danh mục sách đã sẵn sàng, tải dữ liệu sách và thiết lập các sự kiện
 $(document).ready(function() {
     'use strict';
-
+    // Gọi hàm tải danh sách sách
     taiSach();
+    // Thiết lập các sự kiện xử lý trên trang
     thietLapXuLySuKien();
 });
 
-/**
- * Lấy dữ liệu sách với 30+ đầu sách
- */
+// Hàm này trả về danh sách dữ liệu sách mẫu cho trang danh mục
 function layDuLieuSach() {
     return [
         {
@@ -22,7 +18,7 @@ function layDuLieuSach() {
             gia: 45000,
             danhGia: 5,
             danhGiaSo: 234,
-            anh: 'https://via.placeholder.com/180x280?text=Kieu+Than+Quy+Sat',
+            anh: 'https://via.placeholder.com/150x200?text=Book+1',
             mienPhi: false,
             moi: false,
             moTa: 'Một bộ manga dark fantasy đầy kịch tính'
@@ -35,7 +31,7 @@ function layDuLieuSach() {
             gia: 50000,
             danhGia: 5,
             danhGiaSo: 567,
-            anh: 'https://via.placeholder.com/180x280?text=Jujutsu+Kaisen',
+            anh: 'https://via.placeholder.com/150x200?text=Book+2',
             mienPhi: false,
             moi: true,
             moTa: 'Cuộc chiến chống lại những con quỷ vô hình'
@@ -48,7 +44,7 @@ function layDuLieuSach() {
             gia: 48000,
             danhGia: 4,
             danhGiaSo: 432,
-            anh: 'https://via.placeholder.com/180x280?text=Tokyo+Revengers',
+            anh: 'https://via.placeholder.com/150x200?text=Book+3',
             mienPhi: false,
             moi: false,
             moTa: 'Hành trình du hành thời gian để thay đổi quá khứ'
@@ -61,7 +57,7 @@ function layDuLieuSach() {
             gia: 35000,
             danhGia: 5,
             danhGiaSo: 312,
-            anh: 'https://via.placeholder.com/180x280?text=Thich+Nghi+Hay+Chet',
+            anh: 'https://via.placeholder.com/150x200?text=Book+4',
             mienPhi: false,
             moi: true,
             moTa: 'Tự luyện để trở thành phiên bản tốt nhất của chính mình'
@@ -74,7 +70,7 @@ function layDuLieuSach() {
             gia: 0,
             danhGia: 4,
             danhGiaSo: 145,
-            anh: 'https://via.placeholder.com/180x280?text=The+Gioi+Khac',
+            anh: 'https://via.placeholder.com/150x200?text=Book+5',
             mienPhi: true,
             moi: false,
             moTa: 'Khám phá thế giới magic đầy bí ẩn'
@@ -87,7 +83,7 @@ function layDuLieuSach() {
             gia: 0,
             danhGia: 5,
             danhGiaSo: 267,
-            anh: 'https://via.placeholder.com/180x280?text=Loi+Tham',
+            anh: 'https://via.placeholder.com/150x200?text=Book+6',
             mienPhi: true,
             moi: false,
             moTa: 'Một câu chuyện tình yêu lãng mạn và buồn'
@@ -100,7 +96,7 @@ function layDuLieuSach() {
             gia: 52000,
             danhGia: 5,
             danhGiaSo: 892,
-            anh: 'https://via.placeholder.com/180x280?text=One+Piece',
+            anh: 'https://via.placeholder.com/150x200?text=Book+7',
             mienPhi: false,
             moi: false,
             moTa: 'Cuộc phiêu lưu tìm kiếm báu vật One Piece'
@@ -113,7 +109,7 @@ function layDuLieuSach() {
             gia: 50000,
             danhGia: 5,
             danhGiaSo: 756,
-            anh: 'https://via.placeholder.com/180x280?text=Naruto',
+            anh: 'https://via.placeholder.com/150x200?text=Book+8',
             mienPhi: false,
             moi: false,
             moTa: 'Câu chuyện về một ninja tham vọng'
@@ -126,7 +122,7 @@ function layDuLieuSach() {
             gia: 48000,
             danhGia: 5,
             danhGiaSo: 678,
-            anh: 'https://via.placeholder.com/180x280?text=Attack+on+Titan',
+            anh: 'https://via.placeholder.com/150x200?text=Book+9',
             mienPhi: false,
             moi: false,
             moTa: 'Chiến đấu chống lại những con quái vật khổng lồ'
@@ -139,7 +135,7 @@ function layDuLieuSach() {
             gia: 42000,
             danhGia: 5,
             danhGiaSo: 543,
-            anh: 'https://via.placeholder.com/180x280?text=Death+Note',
+            anh: 'https://via.placeholder.com/150x200?text=Book+10',
             mienPhi: false,
             moi: false,
             moTa: 'Quyển sổ tử thần với sức mạnh kinh khủng'
@@ -152,7 +148,7 @@ function layDuLieuSach() {
             gia: 46000,
             danhGia: 5,
             danhGiaSo: 621,
-            anh: 'https://via.placeholder.com/180x280?text=Fullmetal+Alchemist',
+            anh: 'https://via.placeholder.com/150x200?text=Book+11',
             mienPhi: false,
             moi: false,
             moTa: 'Những anh em tìm kiếm viên đá hiền nhân'
@@ -165,7 +161,7 @@ function layDuLieuSach() {
             gia: 49000,
             danhGia: 5,
             danhGiaSo: 734,
-            anh: 'https://via.placeholder.com/180x280?text=Demon+Slayer',
+            anh: 'https://via.placeholder.com/150x200?text=Book+12',
             mienPhi: false,
             moi: true,
             moTa: 'Cuộc chiến với những con quỷ đêm tối'
@@ -178,7 +174,7 @@ function layDuLieuSach() {
             gia: 47000,
             danhGia: 5,
             danhGiaSo: 589,
-            anh: 'https://via.placeholder.com/180x280?text=My+Hero+Academia',
+            anh: 'https://via.placeholder.com/150x200?text=Book+13',
             mienPhi: false,
             moi: false,
             moTa: 'Học viện anh hùng và những siêu năng lực'
@@ -191,7 +187,7 @@ function layDuLieuSach() {
             gia: 44000,
             danhGia: 4,
             danhGiaSo: 456,
-            anh: 'https://via.placeholder.com/180x280?text=Bleach',
+            anh: 'https://via.placeholder.com/150x200?text=Book+14',
             mienPhi: false,
             moi: false,
             moTa: 'Một thế giới của linh hồn và những kẻ thợ săn'
@@ -204,7 +200,7 @@ function layDuLieuSach() {
             gia: 43000,
             danhGia: 5,
             danhGiaSo: 612,
-            anh: 'https://via.placeholder.com/180x280?text=Dragon+Ball',
+            anh: 'https://via.placeholder.com/150x200?text=Book+15',
             mienPhi: false,
             moi: false,
             moTa: 'Những viên ngọc rồng huyền thoại'
@@ -217,7 +213,7 @@ function layDuLieuSach() {
             gia: 55000,
             danhGia: 5,
             danhGiaSo: 823,
-            anh: 'https://via.placeholder.com/180x280?text=Solo+Leveling',
+            anh: 'https://via.placeholder.com/150x200?text=Book+16',
             mienPhi: false,
             moi: true,
             moTa: 'Một Hunter yếu nhất trở thành mạnh nhất'
@@ -230,7 +226,7 @@ function layDuLieuSach() {
             gia: 42000,
             danhGia: 4,
             danhGiaSo: 534,
-            anh: 'https://via.placeholder.com/180x280?text=Sword+Art+Online',
+            anh: 'https://via.placeholder.com/150x200?text=Book+17',
             mienPhi: false,
             moi: false,
             moTa: 'Thế giới game VRMMO đầy nguy hiểm'
@@ -243,7 +239,7 @@ function layDuLieuSach() {
             gia: 41000,
             danhGia: 5,
             danhGiaSo: 467,
-            anh: 'https://via.placeholder.com/180x280?text=Reincarnated+Slime',
+            anh: 'https://via.placeholder.com/150x200?text=Book+18',
             mienPhi: false,
             moi: false,
             moTa: 'Tái sinh thành một Slime trong thế giới khác'
@@ -256,7 +252,7 @@ function layDuLieuSach() {
             gia: 43000,
             danhGia: 5,
             danhGiaSo: 523,
-            anh: 'https://via.placeholder.com/180x280?text=Re+ZERO',
+            anh: 'https://via.placeholder.com/150x200?text=Book+19',
             mienPhi: false,
             moi: false,
             moTa: 'Du hành thời gian để cứu những người yêu thích'
@@ -269,7 +265,7 @@ function layDuLieuSach() {
             gia: 42500,
             danhGia: 4,
             danhGiaSo: 412,
-            anh: 'https://via.placeholder.com/180x280?text=Overlord',
+            anh: 'https://via.placeholder.com/150x200?text=Book+20',
             mienPhi: false,
             moi: false,
             moTa: 'Vị vua phù thủy chinh phục thế giới'
@@ -282,7 +278,7 @@ function layDuLieuSach() {
             gia: 48000,
             danhGia: 5,
             danhGiaSo: 645,
-            anh: 'https://via.placeholder.com/180x280?text=Spy+x+Family',
+            anh: 'https://via.placeholder.com/150x200?text=Book+21',
             mienPhi: false,
             moi: true,
             moTa: 'Một gia đình bí mật với những sứ mệnh riêng'
@@ -295,7 +291,7 @@ function layDuLieuSach() {
             gia: 46000,
             danhGia: 5,
             danhGiaSo: 389,
-            anh: 'https://via.placeholder.com/180x280?text=Jujutsu+Kaisen+0',
+            anh: 'https://via.placeholder.com/150x200?text=Book+22',
             mienPhi: false,
             moi: false,
             moTa: 'Prequel của Jujutsu Kaisen'
@@ -308,7 +304,7 @@ function layDuLieuSach() {
             gia: 44000,
             danhGia: 5,
             danhGiaSo: 521,
-            anh: 'https://via.placeholder.com/180x280?text=Haikyu',
+            anh: 'https://via.placeholder.com/150x200?text=Book+23',
             mienPhi: false,
             moi: false,
             moTa: 'Bóng chuyền và đam mê của những thanh niên'
@@ -321,7 +317,7 @@ function layDuLieuSach() {
             gia: 40000,
             danhGia: 5,
             danhGiaSo: 334,
-            anh: 'https://via.placeholder.com/180x280?text=Steins+Gate',
+            anh: 'https://via.placeholder.com/150x200?text=Book+24',
             mienPhi: false,
             moi: false,
             moTa: 'Dãn thời gian và những hệ quả của nó'
@@ -334,7 +330,7 @@ function layDuLieuSach() {
             gia: 41000,
             danhGia: 4,
             danhGiaSo: 267,
-            anh: 'https://via.placeholder.com/180x280?text=Classroom+Elite',
+            anh: 'https://via.placeholder.com/150x200?text=Book+25',
             mienPhi: false,
             moi: false,
             moTa: 'Trường học với những kỳ thi từ nỏ hàng'
@@ -347,7 +343,7 @@ function layDuLieuSach() {
             gia: 49000,
             danhGia: 5,
             danhGiaSo: 712,
-            anh: 'https://via.placeholder.com/180x280?text=Chainsaw+Man',
+            anh: 'https://via.placeholder.com/150x200?text=Book+26',
             mienPhi: false,
             moi: true,
             moTa: 'Một con người nửa quỷ nửa máy cưa'
@@ -360,7 +356,7 @@ function layDuLieuSach() {
             gia: 45000,
             danhGia: 5,
             danhGiaSo: 478,
-            anh: 'https://via.placeholder.com/180x280?text=Cowboy+Bebop',
+            anh: 'https://via.placeholder.com/150x200?text=Book+27',
             mienPhi: false,
             moi: false,
             moTa: 'Những thanh niên tuổi trẻ phiêu bạt không gian'
@@ -373,7 +369,7 @@ function layDuLieuSach() {
             gia: 46000,
             danhGia: 5,
             danhGiaSo: 556,
-            anh: 'https://via.placeholder.com/180x280?text=Code+Geass',
+            anh: 'https://via.placeholder.com/150x200?text=Book+28',
             mienPhi: false,
             moi: false,
             moTa: 'Sức mạnh của Geass thay đổi cả thế giới'
@@ -386,7 +382,7 @@ function layDuLieuSach() {
             gia: 51000,
             danhGia: 5,
             danhGiaSo: 634,
-            anh: 'https://via.placeholder.com/180x280?text=Vinland+Saga',
+            anh: 'https://via.placeholder.com/150x200?text=Book+29',
             mienPhi: false,
             moi: false,
             moTa: 'Lịch sử Vikings và những cuộc chiến'
@@ -399,7 +395,7 @@ function layDuLieuSach() {
             gia: 43000,
             danhGia: 5,
             danhGiaSo: 423,
-            anh: 'https://via.placeholder.com/180x280?text=Mob+Psycho+100',
+            anh: 'https://via.placeholder.com/150x200?text=Book+30',
             mienPhi: false,
             moi: false,
             moTa: 'Một cậu bé với siêu năng lực tâm linh'
@@ -407,26 +403,20 @@ function layDuLieuSach() {
     ];
 }
 
-/**
- * Tải và hiển thị sách
- */
+// Hàm này tải dữ liệu sách và hiển thị lên giao diện dạng lưới
 function taiSach() {
     const sach = layDuLieuSach();
     hienThiSachGrid(sach);
 }
 
-/**
- * Hiển thị sách trong grid
- */
+// Hàm này hiển thị danh sách sách dạng lưới (grid) trên giao diện
 function hienThiSachGrid(sach) {
     let html = '';
-    
     sach.forEach(s => {
         const sao = tao_sao(s.danhGia);
         const textGia = s.mienPhi ? 'Miễn phí' : dinh_dang_tien(s.gia);
         const classGia = s.mienPhi ? 'free' : '';
         const classBadgeGia = s.mienPhi ? 'free' : '';
-        
         html += `
             <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-3">
                 <div class="product-card">
@@ -461,13 +451,10 @@ function hienThiSachGrid(sach) {
             </div>
         `;
     });
-    
     $('.product-grid').html(html);
 }
 
-/**
- * Tạo sao đánh giá
- */
+// Hàm này tạo chuỗi sao đánh giá dựa trên số điểm đầu vào
 function tao_sao(danhGia) {
     let sao = '';
     for (let i = 1; i <= 5; i++) {
@@ -476,27 +463,24 @@ function tao_sao(danhGia) {
     return sao;
 }
 
-/**
- * Thiết lập xử lý sự kiện
- */
+// Hàm này thiết lập các sự kiện xử lý trên trang danh mục sách
 function thietLapXuLySuKien() {
+    // Xử lý thay đổi dropdown sắp xếp
     $('.sort-select').change(function() {
         const sapXepTheo = $(this).val();
         console.log('Sort by:', sapXepTheo);
     });
-
+    // Xử lý thay đổi checkbox lọc thể loại
     $('.filter-category').change(function() {
         console.log('Filter changed');
     });
-
+    // Xử lý thay đổi thanh kéo giá
     $('.price-range').on('input', function() {
         console.log('Price range changed');
     });
 }
 
-/**
- * Định dạng tiền tệ VND
- */
+// Hàm này định dạng số tiền thành chuẩn tiền tệ Việt Nam (VND)
 function dinh_dang_tien(soTien) {
     return new Intl.NumberFormat('vi-VN', {
         style: 'currency',
@@ -505,12 +489,9 @@ function dinh_dang_tien(soTien) {
     }).format(soTien);
 }
 
-/**
- * Thêm vào giỏ hàng
- */
+// Hàm này thêm một sản phẩm vào giỏ hàng với tiêu đề và giá
 function them_vao_gio(tieuDe, gia) {
     let gioHang = JSON.parse(localStorage.getItem('bookstoreCart') || '[]');
-    
     const item = {
         id: Date.now(),
         tieuDe: tieuDe,
@@ -518,16 +499,13 @@ function them_vao_gio(tieuDe, gia) {
         soLuong: 1,
         thoiGian: new Date().getTime()
     };
-    
     gioHang.push(item);
     localStorage.setItem('bookstoreCart', JSON.stringify(gioHang));
     hienThiThongBao(`${tieuDe} đã được thêm vào giỏ hàng!`, 'success');
     cap_nhat_so_luong_gio(gioHang.length);
 }
 
-/**
- * Hiển thị thông báo
- */
+// Hàm này hiển thị thông báo dạng alert popup ở góc phải màn hình
 function hienThiThongBao(tinNhan, loai = 'info') {
     const classThongBao = loai === 'success' ? 'alert-success' : 'alert-info';
     const htmlThongBao = `
@@ -536,24 +514,18 @@ function hienThiThongBao(tinNhan, loai = 'info') {
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     `;
-    
     $('body').append(htmlThongBao);
-    
     setTimeout(() => {
         $('.alert').fadeOut(function() { $(this).remove(); });
     }, 3000);
 }
 
-/**
- * Cập nhật số lượng giỏ hàng
- */
+// Hàm này cập nhật số lượng hiển thị trên badge của giỏ hàng
 function cap_nhat_so_luong_gio(dem) {
     $('.cart-badge').text(dem).show();
 }
 
-/**
- * Lấy tham số URL
- */
+// Hàm này lấy giá trị của một tham số từ URL hiện tại
 function lay_tham_so_url(ten) {
     const urlParams = new URLSearchParams(window.location.search);
     return urlParams.get(ten);

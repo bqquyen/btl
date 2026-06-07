@@ -7,7 +7,7 @@
     <link rel="icon" href="../images/logos/logo.png" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="../css/kieudang.css">
+    <link rel="stylesheet" href="../css/kieudang.css?v=1780848998">
 </head>
 <body>
 <script>
@@ -126,15 +126,28 @@
                 </div>
                 <div class="col-lg-9">
                     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
-                        <div class="d-flex align-items-center gap-2">
-                            <label class="text-muted small">Sắp xếp:</label>
-                            <select class="form-select form-select-sm" id="sapXep" style="width:auto;">
-                                <option value="newest">Mới nhất</option>
-                                <option value="popular">Phổ biến nhất</option>
-                                <option value="price-low">Giá thấp đến cao</option>
-                                <option value="price-high">Giá cao đến thấp</option>
-                                <option value="rating">Đánh giá cao nhất</option>
-                            </select>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <div class="d-flex align-items-center gap-2">
+                                <label class="text-muted small">Thể loại:</label>
+                                <select class="form-select form-select-sm" id="theLoaiDropdown" style="width:auto;">
+                                    <option value="">Tất cả</option>
+                                    <option value="Manga">Manga</option>
+                                    <option value="Light Novel">Light Novel</option>
+                                    <option value="Văn học">Văn học</option>
+                                    <option value="Kỹ năng sống">Kỹ năng sống</option>
+                                    <option value="Kinh tế">Kinh tế</option>
+                                </select>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <label class="text-muted small">Sắp xếp:</label>
+                                <select class="form-select form-select-sm" id="sapXep" style="width:auto;">
+                                    <option value="newest">Mới nhất</option>
+                                    <option value="popular">Phổ biến nhất</option>
+                                    <option value="price-low">Giá thấp đến cao</option>
+                                    <option value="price-high">Giá cao đến thấp</option>
+                                    <option value="rating">Đánh giá cao nhất</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="text-muted small">Hiển thị <strong id="soLuongSach">0</strong> sản phẩm</div>
                     </div>
@@ -197,14 +210,12 @@
 <script src="../js/data.js"></script>
 <script src="../js/app.js"></script>
 <script>
-$(document).ready(function() {
+        $(document).ready(function() {
         const ITEMS_PER_PAGE = 10;
         let books = DU_LIEU_SACH;
         let currentPage = 1;
         let filteredBooks = [];
         let currentTheLoai = null;
-        
-        hien_thi_sach();
         
         function getUrlParams() {
             const params = new URLSearchParams(window.location.search);
@@ -214,15 +225,28 @@ $(document).ready(function() {
             };
         }
         
+        // Hàm này khởi tạo dữ liệu từ URL: cập nhật dropdown thể loại, checkbox và breadcrumb tương ứng
+        function khoi_tao_tu_url() {
+            const urlParams = getUrlParams();
+            
+            if (urlParams.theLoai) {
+                // Set dropdown
+                $('#theLoaiDropdown').val(urlParams.theLoai);
+                // Check checkbox tương ứng
+                $('.filter-theloai').prop('checked', false);
+                $('.filter-theloai[value="' + urlParams.theLoai + '"]').prop('checked', true);
+                // Cập nhật breadcrumb
+                $('#breadcrumbCurrent').text(urlParams.theLoai);
+            }
+            
+            if (urlParams.tuKhoa) {
+                $('#breadcrumbCurrent').text('Kết quả tìm kiếm: "' + urlParams.tuKhoa + '"');
+            }
+        }
+        
         function hien_thi_sach() {
             let sachLoc = [...books];
             const urlParams = getUrlParams();
-            
-            // Lọc theo thể loại từ URL
-            if (urlParams.theLoai) {
-                sachLoc = sachLoc.filter(s => s.the_loai === urlParams.theLoai);
-                currentTheLoai = urlParams.theLoai;
-            }
             
             // Lọc theo từ khoá
             if (urlParams.tuKhoa) {
@@ -232,7 +256,16 @@ $(document).ready(function() {
                     s.tac_gia.toLowerCase().includes(tuKhoa) ||
                     s.the_loai.toLowerCase().includes(tuKhoa)
                 );
-                $('#breadcrumbCurrent').text('Kết quả tìm kiếm: "' + urlParams.tuKhoa + '"');
+            }
+            
+            // Lọc theo dropdown thể loại (ưu tiên hơn URL param)
+            const theLoaiDropdown = $('#theLoaiDropdown').val();
+            if (theLoaiDropdown) {
+                sachLoc = sachLoc.filter(s => s.the_loai === theLoaiDropdown);
+                currentTheLoai = theLoaiDropdown;
+            } else if (urlParams.theLoai) {
+                sachLoc = sachLoc.filter(s => s.the_loai === urlParams.theLoai);
+                currentTheLoai = urlParams.theLoai;
             }
             
             // Lọc theo checkbox thể loại
@@ -306,16 +339,64 @@ $(document).ready(function() {
             }
         });
         
+        // Đồng bộ dropdown với checkbox thể loại
+        function dong_bo_dropdown_voi_checkbox() {
+            const checkedVals = [];
+            $('.filter-theloai:checked').each(function() {
+                checkedVals.push($(this).val());
+            });
+            
+            if (checkedVals.length === 1) {
+                // Nếu chỉ có 1 checkbox được chọn, set dropdown tương ứng
+                $('#theLoaiDropdown').val(checkedVals[0]);
+            } else if (checkedVals.length === 0) {
+                // Nếu không có checkbox nào, set dropdown về "Tất cả"
+                $('#theLoaiDropdown').val('');
+            } else {
+                // Nếu có nhiều checkbox, set dropdown về giá trị đầu tiên
+                $('#theLoaiDropdown').val(checkedVals[0]);
+            }
+        }
+        
+        // Khi thay đổi dropdown thể loại -> cập nhật checkbox, breadcrumb, filter
+        $('#theLoaiDropdown').change(function() {
+            const val = $(this).val();
+            
+            // Cập nhật checkbox
+            $('.filter-theloai').prop('checked', false);
+            if (val) {
+                $('.filter-theloai[value="' + val + '"]').prop('checked', true);
+            }
+            
+            // Cập nhật breadcrumb
+            if (val) {
+                $('#breadcrumbCurrent').text(val);
+            } else {
+                $('#breadcrumbCurrent').text('Danh mục sách');
+            }
+            
+            hien_thi_sach();
+        });
+        
         $('#sapXep').change(hien_thi_sach);
-        $(document).on('change', '.filter-theloai, .filter-gia, .filter-rating', hien_thi_sach);
+        $(document).on('change', '.filter-theloai, .filter-gia, .filter-rating', function() {
+            dong_bo_dropdown_voi_checkbox();
+            hien_thi_sach();
+        });
         
         window.xoaBoLoc = function() {
             $('.filter-theloai').prop('checked', false);
             $('.filter-rating').prop('checked', false);
             $('#prAll').prop('checked', true);
             $('#sapXep').val('newest');
+            $('#theLoaiDropdown').val('');
+            $('#breadcrumbCurrent').text('Danh mục sách');
             hien_thi_sach();
         };
+        
+        // Gọi khởi tạo từ URL
+        khoi_tao_tu_url();
+        hien_thi_sach();
     });
 </script>
 </body>

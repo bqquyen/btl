@@ -7,7 +7,7 @@
     <link rel="icon" href="../images/logos/logo.png" type="image/png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="../css/kieudang.css">
+    <link rel="stylesheet" href="../css/kieudang.css?v=1780848998">
 </head>
 <body>
 <script>
@@ -15,6 +15,7 @@
     if (localStorage.getItem('nhasachmay_darkmode') === 'true') {
         document.body.classList.add('dark-mode');
     }
+    document.body.classList.add('initialized');
 })();
 </script>
 <div class="page-loader"><div class="loader-spinner"></div></div>
@@ -79,12 +80,21 @@ $(document).ready(function() {
     $('#registerForm').submit(function(e) {
         e.preventDefault();
         if (!kiem_tra_form(this)) return;
-        const pw = $(this).find('input[placeholder="Ít nhất 8 ký tự"]').val();
-        const cf = $(this).find('input[placeholder="Nhập lại mật khẩu"]').val();
-        if (pw !== cf) {
-            hien_thi_toast('error', 'Lỗi', 'Mật khẩu xác nhận không khớp!');
-            return;
+        
+        // Kiểm tra xác nhận mật khẩu lần cuối trước khi gửi form đăng ký
+        const $pwInputs = $(this).find('input[type="password"]');
+        if ($pwInputs.length >= 2) {
+            const pw = $($pwInputs[0]).val();
+            const cf = $($pwInputs[1]).val();
+            if (pw !== cf) {
+                // Xóa thông báo lỗi cũ và thêm thông báo lỗi mới nếu mật khẩu không khớp
+                $($pwInputs[1]).addClass('is-invalid');
+                $($pwInputs[1]).siblings('.invalid-feedback-confirm').remove();
+                $($pwInputs[1]).after('<div class="invalid-feedback invalid-feedback-confirm">Mật khẩu xác nhận không khớp</div>');
+                return;
+            }
         }
+        
         hien_thi_toast('success', 'Đăng ký thành công', 'Chào mừng bạn đến với Nhà Sách Mây!');
         setTimeout(() => window.location.href = 'dangnhap.html', 1500);
     });
