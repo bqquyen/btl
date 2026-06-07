@@ -56,6 +56,12 @@ function cap_nhat_so_luong_gio() {
     } else {
         $('.cart-badge').hide();
     }
+    // Cập nhật mobile cart dot
+    if (tong > 0) {
+        $('.mobile-cart-dot').show();
+    } else {
+        $('.mobile-cart-dot').hide();
+    }
 }
 
 // Hàm này thêm một sản phẩm vào giỏ hàng, nếu đã có thì tăng số lượng lên
@@ -608,8 +614,9 @@ $(document).ready(function() {
     // Hàm này cập nhật logo khi chuyển đổi chế độ sáng/tối
     function cap_nhat_logo_dark() {
         const isDark = $('body').hasClass('dark-mode');
-        $('.logo-link img, .footer-brand img').each(function() {
-            const src = $(this).attr('src');
+        $('.logo-link img, .footer-brand img, .mobile-menu-logo').each(function() {
+            let src = $(this).attr('src');
+            if (!src) return;
             if (isDark && !src.includes('logo(dark)')) {
                 $(this).attr('src', src.replace('logo.png', 'logo(dark).png'));
             } else if (!isDark && src.includes('logo(dark)')) {
@@ -621,6 +628,8 @@ $(document).ready(function() {
     if (localStorage.getItem('nhasachmay_darkmode') === 'true') {
         $('body').addClass('dark-mode');
         $('#btnDarkMode i').attr('class', 'bi bi-sun');
+        $('#mobileDarkModeToggle i').attr('class', 'bi bi-sun');
+        $('#mobileDarkModeToggle .mobile-dark-label').text('Sáng');
     }
     cap_nhat_logo_dark();
     // Xử lý sự kiện bật/tắt chế độ tối và lưu trạng thái
@@ -629,6 +638,18 @@ $(document).ready(function() {
         const isDark = $('body').hasClass('dark-mode');
         localStorage.setItem('nhasachmay_darkmode', isDark);
         $(this).find('i').attr('class', isDark ? 'bi bi-sun' : 'bi bi-moon-stars');
+        cap_nhat_logo_dark();
+    });
+    // Xử lý nút chuyển đổi tối/sáng trong menu di động
+    $(document).on('click', '#mobileDarkModeToggle', function(e) {
+        e.preventDefault();
+        $('body').toggleClass('dark-mode');
+        const isDark = $('body').hasClass('dark-mode');
+        localStorage.setItem('nhasachmay_darkmode', isDark);
+        $('#btnDarkMode i').attr('class', isDark ? 'bi bi-sun' : 'bi bi-moon-stars');
+        const $toggle = $(this);
+        $toggle.find('i').attr('class', isDark ? 'bi bi-sun' : 'bi bi-moon-stars');
+        $toggle.find('.mobile-dark-label').text(isDark ? 'Sáng' : 'Tối');
         cap_nhat_logo_dark();
     });
     // Lắng nghe sự kiện thay đổi LocalStorage từ các tab khác để đồng bộ chế độ tối

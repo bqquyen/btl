@@ -31,8 +31,7 @@
     <div class="mobile-menu">
         <div class="mobile-menu-header">
             <div class="d-flex align-items-center gap-2">
-                <div class="logo-icon">M</div>
-                <span class="fw-bold" style="color: var(--blue-700);">Nhà Sách Mây</span>
+                <img src="images/logos/logo.png" alt="Nhà Sách Mây" class="mobile-menu-logo">
             </div>
             <button class="mobile-menu-close">&times;</button>
         </div>
@@ -43,7 +42,7 @@
             <li><a href="pages/gioithieu.html"><i class="bi bi-info-circle"></i> Giới thiệu</a></li>
             <li><a href="pages/lienhe.html"><i class="bi bi-envelope"></i> Liên hệ</a></li>
             <li><hr style="margin: 8px 16px; border-color: var(--gray-200);"></li>
-            <li><a href="pages/yeuthich.html"><i class="bi bi-heart"></i> Yêu thích</a></li>
+            <li><a href="#" class="mobile-dark-toggle" id="mobileDarkModeToggle"><i class="bi bi-moon-stars"></i> <span class="mobile-dark-label">Tối</span></a></li>
             <li><a href="pages/giohang.html"><i class="bi bi-cart"></i> Giỏ hàng</a></li>
             <li><a href="pages/dangnhap.html"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a></li>
             <li><a href="pages/dangky.html"><i class="bi bi-person-plus"></i> Đăng ký</a></li>
@@ -66,7 +65,13 @@
                     <div class="search-suggestions"></div>
                 </div>
 
-                <button class="mobile-toggle"><i class="bi bi-list"></i></button>
+                <div class="mobile-right-group">
+                    <a href="pages/giohang.html" class="mobile-cart-icon">
+                        <i class="bi bi-cart"></i>
+                        <span class="mobile-cart-dot" style="display:none;"></span>
+                    </a>
+                    <button class="mobile-toggle"><i class="bi bi-list"></i></button>
+                </div>
 
                 <div class="header-actions">
                     <button class="btn-dark-mode" id="btnDarkMode" title="Dark Mode">
@@ -376,17 +381,28 @@
                 });
             }
             
+            function isMobileWidth() {
+                return window.innerWidth <= 768;
+            }
+            function getSlideWidth() {
+                return isMobileWidth() ? 100 : 60;
+            }
+            function getMarginStart() {
+                return isMobileWidth() ? 0 : 20;
+            }
             function goToSlide(index, animate) {
                 if (index < 0) index = totalSlides - 1;
                 if (index >= totalSlides) index = 0;
                 
                 var trackIndex = index + 1;
-                var shift = 20 - (trackIndex * 60);
+                var slideW = getSlideWidth();
+                var marginStart = getMarginStart();
+                var shift = marginStart - (trackIndex * slideW);
                 
                 if (animate === false) {
                     $track.css('transition', 'none');
                     $track.css('transform', 'translateX(' + shift + '%)');
-                    $track[0].offsetHeight; // force reflow
+                    $track[0].offsetHeight;
                     $track.css('transition', 'transform ' + TRANSITION_DURATION + 'ms cubic-bezier(0.25, 0.1, 0.25, 1)');
                 } else {
                     $track.css('transform', 'translateX(' + shift + '%)');
@@ -394,22 +410,25 @@
                 
                 slides.removeClass('active').eq(index).addClass('active');
                 dots.removeClass('active').eq(index).addClass('active');
-                applyBrightness(index);
+                if (!isMobileWidth()) {
+                    applyBrightness(index);
+                }
                 currentSlide = index;
             }
             
             function nextSlide() {
                 if (isJumping) return;
                 var next = currentSlide + 1;
+                var slideW = getSlideWidth();
+                var marginStart = getMarginStart();
                 if (next >= totalSlides) {
                     isJumping = true;
-                    // Trượt đến clone ở cuối
-                    var shift = 20 - ((next + 1) * 60);
+                    var shift = marginStart - ((next + 1) * slideW);
                     $track.css('transition', 'transform ' + TRANSITION_DURATION + 'ms cubic-bezier(0.25, 0.1, 0.25, 1)');
                     $track.css('transform', 'translateX(' + shift + '%)');
                     slides.removeClass('active').eq(0).addClass('active');
                     dots.removeClass('active').eq(0).addClass('active');
-                    applyBrightness(0);
+                    if (!isMobileWidth()) applyBrightness(0);
                     currentSlide = 0;
                     setTimeout(function() {
                         goToSlide(0, false);
@@ -423,14 +442,16 @@
             function prevSlide() {
                 if (isJumping) return;
                 var prev = currentSlide - 1;
+                var slideW = getSlideWidth();
+                var marginStart = getMarginStart();
                 if (prev < 0) {
                     isJumping = true;
-                    var shift = 20 - ((prev + 1) * 60);
+                    var shift = marginStart - ((prev + 1) * slideW);
                     $track.css('transition', 'transform ' + TRANSITION_DURATION + 'ms cubic-bezier(0.25, 0.1, 0.25, 1)');
                     $track.css('transform', 'translateX(' + shift + '%)');
                     slides.removeClass('active').eq(totalSlides - 1).addClass('active');
                     dots.removeClass('active').eq(totalSlides - 1).addClass('active');
-                    applyBrightness(totalSlides - 1);
+                    if (!isMobileWidth()) applyBrightness(totalSlides - 1);
                     currentSlide = totalSlides - 1;
                     setTimeout(function() {
                         goToSlide(totalSlides - 1, false);

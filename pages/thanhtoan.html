@@ -22,7 +22,7 @@
 <div class="mobile-menu-overlay"></div>
 <div class="mobile-menu">
     <div class="mobile-menu-header">
-        <div class="d-flex align-items-center gap-2"><div class="logo-icon">M</div><span class="fw-bold" style="color:var(--blue-700);">Nhà Sách Mây</span></div>
+        <div class="d-flex align-items-center gap-2"><img src="../images/logos/logo.png" alt="Nhà Sách Mây" class="mobile-menu-logo"></div>
         <button class="mobile-menu-close">&times;</button>
     </div>
     <ul class="mobile-menu-list">
@@ -32,7 +32,7 @@
         <li><a href="gioithieu.html"><i class="bi bi-info-circle"></i> Giới thiệu</a></li>
         <li><a href="lienhe.html"><i class="bi bi-envelope"></i> Liên hệ</a></li>
         <li><hr style="margin:8px 16px;border-color:var(--gray-200);"></li>
-        <li><a href="yeuthich.html"><i class="bi bi-heart"></i> Yêu thích</a></li>
+        <li><a href="#" class="mobile-dark-toggle" id="mobileDarkModeToggle"><i class="bi bi-moon-stars"></i> <span class="mobile-dark-label">Tối</span></a></li>
         <li><a href="giohang.html"><i class="bi bi-cart"></i> Giỏ hàng</a></li>
         <li><a href="dangnhap.html"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a></li>
         <li><a href="dangky.html"><i class="bi bi-person-plus"></i> Đăng ký</a></li>
@@ -43,7 +43,7 @@
         <div class="header-main">
             <a href="../index.html" class="logo-link"><img src="../images/logos/logo.png" alt="Nhà Sách Mây" style="height:auto;max-height:120px;width:auto;"></a>
             <div class="search-container"><form class="search-form"><input type="text" class="search-input" placeholder="Tìm kiếm sách..." autocomplete="off"><button class="search-btn" type="submit"><i class="bi bi-search"></i><span>Tìm</span></button></form><div class="search-suggestions"></div></div>
-            <button class="mobile-toggle"><i class="bi bi-list"></i></button>
+            <div class="mobile-right-group"><a href="giohang.html" class="mobile-cart-icon"><i class="bi bi-cart"></i><span class="mobile-cart-dot" style="display:none;"></span></a><button class="mobile-toggle"><i class="bi bi-list"></i></button></div>
             <div class="header-actions">
                     <button class="btn-dark-mode" id="btnDarkMode" title="Dark Mode">
                         <i class="bi bi-moon-stars"></i>
