@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhà Sách Mây - Sách & Truyện Tranh Cho Giới Trẻ</title>
+    <meta name="description" content="Nhà Sách Mây - Cửa hàng sách và truyện tranh online dành cho giới trẻ. Manga, Light Novel, Văn học, Kỹ năng sống, Kinh tế.">
+    <link rel="icon" href="images/logos/logo.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/kieudang.css">
+</head>
+<body>
+<script>
+(function() {
+    if (localStorage.getItem('nhasachmay_darkmode') === 'true') {
+        document.body.classList.add('dark-mode');
+    }
+    document.body.classList.add('initialized');
+})();
+</script>
+    <!-- Page Loader -->
+    <div class="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay"></div>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="d-flex align-items-center gap-2">
+                <div class="logo-icon">M</div>
+                <span class="fw-bold" style="color: var(--blue-700);">Nhà Sách Mây</span>
+            </div>
+            <button class="mobile-menu-close">&times;</button>
+        </div>
+        <ul class="mobile-menu-list">
+            <li><a href="index.html"><i class="bi bi-house-door"></i> Trang chủ</a></li>
+            <li><a href="pages/sach.html"><i class="bi bi-book"></i> Danh mục sách</a></li>
+            <li><a href="pages/tin-tuc.html"><i class="bi bi-newspaper"></i> Tin tức</a></li>
+            <li><a href="pages/gioithieu.html"><i class="bi bi-info-circle"></i> Giới thiệu</a></li>
+            <li><a href="pages/lienhe.html"><i class="bi bi-envelope"></i> Liên hệ</a></li>
+            <li><hr style="margin: 8px 16px; border-color: var(--gray-200);"></li>
+            <li><a href="pages/yeuthich.html"><i class="bi bi-heart"></i> Yêu thích</a></li>
+            <li><a href="pages/giohang.html"><i class="bi bi-cart"></i> Giỏ hàng</a></li>
+            <li><a href="pages/dangnhap.html"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a></li>
+            <li><a href="pages/dangky.html"><i class="bi bi-person-plus"></i> Đăng ký</a></li>
+        </ul>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-main">
+                <a href="index.html" class="logo-link">
+                    <img src="images/logos/logo.png" alt="Nhà Sách Mây" style="height:120px;width:auto;">
+                </a>
+                
+                <div class="search-container">
+                    <form class="search-form">
+                        <input type="text" class="search-input" placeholder="Tìm kiếm sách, tác giả, thể loại..." autocomplete="off">
+                        <button class="search-btn" type="submit"><i class="bi bi-search"></i><span>Tìm</span></button>
+                    </form>
+                    <div class="search-suggestions"></div>
+                </div>
+
+                <button class="mobile-toggle"><i class="bi bi-list"></i></button>
+
+                <div class="header-actions">
+                    <button class="btn-dark-mode" id="btnDarkMode" title="Dark Mode">
+                        <i class="bi bi-moon-stars"></i>
+                    </button>
+                    <a href="pages/giohang.html">
+                        <i class="bi bi-cart" style="position: relative;">
+                            <span class="cart-badge" style="display:none;">0</span>
+                        </i>
+                        <span class="action-label">Giỏ hàng</span>
+                    </a>
+                    <a href="pages/dangnhap.html">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        <span class="action-label">Đăng nhập</span>
+                    </a>
+                    <a href="pages/dangky.html">
+                        <i class="bi bi-person-plus"></i>
+                        <span class="action-label">Đăng ký</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="container">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="pages/sach.html">Danh mục sách</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="pages/sach.html?theLoai=Manga"><i class="bi bi-bookmark-star"></i> Manga</a>
+                            <a class="dropdown-item" href="pages/sach.html?theLoai=Light+Novel"><i class="bi bi-bookmark-heart"></i> Light Novel</a>
+                            <a class="dropdown-item" href="pages/sach.html?theLoai=Văn+học"><i class="bi bi-bookmark"></i> Văn học</a>
+                            <a class="dropdown-item" href="pages/sach.html?theLoai=Kỹ+năng+sống"><i class="bi bi-bookmark-check"></i> Kỹ năng sống</a>
+                            <a class="dropdown-item" href="pages/sach.html?theLoai=Kinh+tế"><i class="bi bi-bookmark-plus"></i> Kinh tế</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="pages/tin-tuc.html">Tin tức</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/gioithieu.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/lienhe.html">Liên hệ</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Banner Carousel - Full width tràn màn hình với rìa 2 bên -->
+    <section class="banner-section">
+        <div class="banner-carousel" id="bannerCarousel">
+            <div class="banner-track" id="bannerTrack">
+                <div class="banner-slide active" data-index="0" data-url="pages/sach.html?theLoai=Manga">
+                    <div class="banner-bg"><img src="images/banners/banner1.png" alt="Banner 1"></div>
+                </div>
+                <div class="banner-slide" data-index="1" data-url="pages/sach.html?theLoai=Kỹ+năng+sống">
+                    <div class="banner-bg"><img src="images/banners/banner2.png" alt="Banner 2"></div>
+                </div>
+                <div class="banner-slide" data-index="2" data-url="pages/lienhe.html">
+                    <div class="banner-bg"><img src="images/banners/banner3.png" alt="Banner 3"></div>
+                </div>
+                <div class="banner-slide" data-index="3" data-url="pages/sach.html?theLoai=Văn+học">
+                    <div class="banner-bg"><img src="images/banners/banner4.png" alt="Banner 4"></div>
+                </div>
+                <div class="banner-slide" data-index="4" data-url="pages/sach.html?theLoai=Kinh+tế">
+                    <div class="banner-bg"><img src="images/banners/banner5.png" alt="Banner 5"></div>
+                </div>
+                <div class="banner-slide" data-index="5" data-url="pages/sach.html">
+                    <div class="banner-bg"><img src="images/banners/banner6.png" alt="Banner 6"></div>
+                </div>
+            </div>
+            <button class="banner-nav banner-prev"><i class="bi bi-chevron-left"></i></button>
+            <button class="banner-nav banner-next"><i class="bi bi-chevron-right"></i></button>
+        </div>
+        <div class="banner-dots">
+            <button class="dot active" data-index="0"></button>
+            <button class="dot" data-index="1"></button>
+            <button class="dot" data-index="2"></button>
+            <button class="dot" data-index="3"></button>
+            <button class="dot" data-index="4"></button>
+            <button class="dot" data-index="5"></button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- SÁCH BÁN CHẠY - Auto Scroll Carousel -->
+        <section class="hot-section">
+            <div class="container">
+                <div class="hot-header">
+                    <div class="hot-title-wrap">
+                        <div class="hot-icon"><i class="bi bi-lightning-fill"></i></div>
+                        <h2 class="hot-title">Sách Bán Chạy</h2>
+                        <span class="hot-badge">Top tuần này</span>
+                    </div>
+                    <div class="hot-controls">
+                        <button class="hot-arrow hot-prev" data-target="hotBooks">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+                        <button class="hot-arrow hot-next" data-target="hotBooks">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                        <a href="pages/sach.html" class="hot-link">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="hot-carousel-wrap">
+                    <div class="hot-carousel-track" id="hotBooksTrack">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manga Mới Phát Hành -->
+        <section class="section-carousel">
+            <div class="container">
+                <div class="section-carousel-header">
+                    <div class="sc-left">
+                        <div class="sc-icon" style="background:var(--orange-500);"><i class="bi bi-stars"></i></div>
+                        <div>
+                            <h2>Manga Mới Phát Hành</h2>
+                            <p>Những bộ truyện tranh Nhật Bản mới nhất</p>
+                        </div>
+                    </div>
+                    <div class="sc-controls">
+                        <button class="sc-arrow sc-prev" data-target="mangaMoi"><i class="bi bi-chevron-left"></i></button>
+                        <button class="sc-arrow sc-next" data-target="mangaMoi"><i class="bi bi-chevron-right"></i></button>
+                        <a href="pages/sach.html?theLoai=Manga" class="sc-link">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="sc-track-wrap">
+                    <div class="sc-track" id="mangaMoiTrack">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Light Novel Nổi Bật -->
+        <section class="section-carousel section-alt">
+            <div class="container">
+                <div class="section-carousel-header">
+                    <div class="sc-left">
+                        <div class="sc-icon" style="background:#7c3aed;"><i class="bi bi-bookmark-heart-fill"></i></div>
+                        <div>
+                            <h2>Light Novel Nổi Bật</h2>
+                            <p>Tiểu thuyết Nhật Bản đang gây sốt</p>
+                        </div>
+                    </div>
+                    <div class="sc-controls">
+                        <button class="sc-arrow sc-prev" data-target="lightNovelNoiBat"><i class="bi bi-chevron-left"></i></button>
+                        <button class="sc-arrow sc-next" data-target="lightNovelNoiBat"><i class="bi bi-chevron-right"></i></button>
+                        <a href="pages/sach.html?theLoai=Light+Novel" class="sc-link">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="sc-track-wrap">
+                    <div class="sc-track" id="lightNovelNoiBatTrack">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sách Kỹ Năng Được Yêu Thích -->
+        <section class="section-carousel">
+            <div class="container">
+                <div class="section-carousel-header">
+                    <div class="sc-left">
+                        <div class="sc-icon" style="background:var(--green);"><i class="bi bi-graph-up-arrow"></i></div>
+                        <div>
+                            <h2>Sách Kỹ Năng Được Yêu Thích</h2>
+                            <p>Phát triển bản thân và tư duy</p>
+                        </div>
+                    </div>
+                    <div class="sc-controls">
+                        <button class="sc-arrow sc-prev" data-target="kyNangYeuThich"><i class="bi bi-chevron-left"></i></button>
+                        <button class="sc-arrow sc-next" data-target="kyNangYeuThich"><i class="bi bi-chevron-right"></i></button>
+                        <a href="pages/sach.html?theLoai=Kỹ+năng+sống" class="sc-link">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="sc-track-wrap">
+                    <div class="sc-track" id="kyNangYeuThichTrack">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tin Tức & Review -->
+        <section class="section-carousel section-alt">
+            <div class="container">
+                <div class="section-carousel-header">
+                    <div class="sc-left">
+                        <div class="sc-icon" style="background: var(--orange-500);"><i class="bi bi-newspaper"></i></div>
+                        <div>
+                            <h2>Tin Tức & Review</h2>
+                            <p>Bài viết và đánh giá sách mới nhất</p>
+                        </div>
+                    </div>
+                    <a href="pages/tin-tuc.html" class="sc-link">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <div class="row g-4" id="tinTucHome">
+                    <!-- Sẽ được load bằng JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-brand">
+                        <img src="images/logos/logo.png" alt="Nhà Sách Mây" style="height:120px;width:auto;display:block;">
+                    </div>
+                    <p class="footer-desc">Cửa hàng sách và truyện tranh online dành cho giới trẻ. Chúng tôi mang đến những đầu sách chất lượng nhất cho bạn đọc Việt Nam.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Danh mục</h4>
+                    <ul>
+                        <li><a href="pages/sach.html?theLoai=Manga"><i class="bi bi-chevron-right"></i> Manga</a></li>
+                        <li><a href="pages/sach.html?theLoai=Light+Novel"><i class="bi bi-chevron-right"></i> Light Novel</a></li>
+                        <li><a href="pages/sach.html?theLoai=Văn+học"><i class="bi bi-chevron-right"></i> Văn học</a></li>
+                        <li><a href="pages/sach.html?theLoai=Kỹ+năng+sống"><i class="bi bi-chevron-right"></i> Kỹ năng sống</a></li>
+                        <li><a href="pages/sach.html?theLoai=Kinh+tế"><i class="bi bi-chevron-right"></i> Kinh tế</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Về chúng tôi</h4>
+                    <ul>
+                        <li><a href="pages/gioithieu.html"><i class="bi bi-chevron-right"></i> Giới thiệu</a></li>
+                        <li><a href="pages/tin-tuc.html"><i class="bi bi-chevron-right"></i> Tin tức</a></li>
+                        <li><a href="pages/lienhe.html"><i class="bi bi-chevron-right"></i> Liên hệ</a></li>
+                        <li><a href="#"><i class="bi bi-chevron-right"></i> Tuyển dụng</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#"><i class="bi bi-chevron-right"></i> Trung tâm trợ giúp</a></li>
+                        <li><a href="#"><i class="bi bi-chevron-right"></i> Hướng dẫn mua hàng</a></li>
+                        <li><a href="#"><i class="bi bi-chevron-right"></i> Chính sách đổi trả</a></li>
+                        <li><a href="#"><i class="bi bi-chevron-right"></i> Phương thức vận chuyển</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Liên hệ</h4>
+                    <ul>
+                        <li><a href="#"><i class="bi bi-geo-alt"></i> 123 Nguyễn Huệ, Q.1, TP.HCM</a></li>
+                        <li><a href="tel:19001234"><i class="bi bi-telephone"></i> 1900 1234</a></li>
+                        <li><a href="mailto:info@nhasachmay.vn"><i class="bi bi-envelope"></i> info@nhasachmay.vn</a></li>
+                        <li><a href="#"><i class="bi bi-clock"></i> 8:00 - 21:00 (T2 - CN)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Nhà Sách Mây. Mọi quyền được bảo lưu.</span>
+                <div class="footer-payment">
+                    <span><i class="bi bi-credit-card"></i> Visa</span>
+                    <span><i class="bi bi-credit-card"></i> Mastercard</span>
+                    <span><i class="bi bi-wallet2"></i> Momo</span>
+                    <span><i class="bi bi-cash"></i> COD</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        $(document).ready(function() {
+            // ======== Banner Carousel (Track sliding - infinite loop) ========
+            let currentSlide = 0;
+            const $track = $('#bannerTrack');
+            const slides = $('.banner-slide');
+            const dots = $('.dot');
+            const totalSlides = slides.length;
+            let bannerInterval;
+            let isJumping = false;
+            
+            // Clone first and last slide for infinite loop
+            $track.prepend(slides.last().clone());
+            $track.append(slides.first().clone());
+            
+            function applyBrightness(activeIndex) {
+                // Tất cả slides trong track (gồm cả clone)
+                var all = $track.find('.banner-slide');
+                all.each(function(i) {
+                    var $img = $(this).find('.banner-bg img');
+                    // Slide thật index = activeIndex + 1 (vì clone đầu)
+                    if (i === activeIndex + 1) {
+                        $img.css('filter', 'brightness(1) saturate(1)');
+                    } else {
+                        $img.css('filter', 'brightness(0.45) saturate(0.7)');
+                    }
+                });
+            }
+            
+            function goToSlide(index, animate) {
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+                
+                var trackIndex = index + 1;
+                var shift = 20 - (trackIndex * 60);
+                
+                if (animate === false) {
+                    $track.css('transition', 'none');
+                    $track.css('transform', 'translateX(' + shift + '%)');
+                    $track[0].offsetHeight; // force reflow
+                    $track.css('transition', '');
+                } else {
+                    $track.css('transform', 'translateX(' + shift + '%)');
+                }
+                
+                slides.removeClass('active').eq(index).addClass('active');
+                dots.removeClass('active').eq(index).addClass('active');
+                applyBrightness(index);
+                currentSlide = index;
+            }
+            
+            function nextSlide() {
+                if (isJumping) return;
+                var next = currentSlide + 1;
+                if (next >= totalSlides) {
+                    isJumping = true;
+                    // Trượt đến clone banner 0 ở cuối
+                    var shift = 20 - ((next + 1) * 60);
+                    $track.css('transform', 'translateX(' + shift + '%)');
+                    slides.removeClass('active').eq(0).addClass('active');
+                    dots.removeClass('active').eq(0).addClass('active');
+                    applyBrightness(0);
+                    currentSlide = 0;
+                    setTimeout(function() {
+                        goToSlide(0, false);
+                        isJumping = false;
+                    }, 750);
+                } else {
+                    goToSlide(next);
+                }
+            }
+            
+            function prevSlide() {
+                if (isJumping) return;
+                var prev = currentSlide - 1;
+                if (prev < 0) {
+                    isJumping = true;
+                    // Trượt đến clone banner cuối ở đầu
+                    var shift = 20 - ((prev + 1) * 60);
+                    $track.css('transform', 'translateX(' + shift + '%)');
+                    slides.removeClass('active').eq(totalSlides - 1).addClass('active');
+                    dots.removeClass('active').eq(totalSlides - 1).addClass('active');
+                    applyBrightness(totalSlides - 1);
+                    currentSlide = totalSlides - 1;
+                    setTimeout(function() {
+                        goToSlide(totalSlides - 1, false);
+                        isJumping = false;
+                    }, 750);
+                } else {
+                    goToSlide(prev);
+                }
+            }
+            
+            function startBanner() { stopBanner(); bannerInterval = setInterval(nextSlide, 4000); }
+            function stopBanner() { if (bannerInterval) { clearInterval(bannerInterval); bannerInterval = null; } }
+            
+            $('.banner-next').click(function() { stopBanner(); nextSlide(); startBanner(); });
+            $('.banner-prev').click(function() { stopBanner(); prevSlide(); startBanner(); });
+            $('.dot').click(function() { stopBanner(); goToSlide(parseInt($(this).data('index'))); startBanner(); });
+            $('.banner-carousel').hover(stopBanner, startBanner);
+            
+            // Init at slide 0
+            goToSlide(0, false);
+            startBanner();
+
+            // ======== Click banner to navigate ========
+            $('.banner-slide').on('click', function() {
+                const url = $(this).data('url');
+                if (url) {
+                    window.location.href = url;
+                }
+            });
+
+            // ======== Product Carousels ========
+            const tatCaSach = DU_LIEU_SACH;
+
+            // Load products into horizontal tracks
+            hien_thi_danh_sach_sach_track(tatCaSach.filter(s => s.ban_chay).slice(0, 10), '#hotBooksTrack');
+            hien_thi_danh_sach_sach_track(tatCaSach.filter(s => s.the_loai === 'Manga').slice(0, 10), '#mangaMoiTrack');
+            hien_thi_danh_sach_sach_track(tatCaSach.filter(s => s.the_loai === 'Light Novel').slice(0, 10), '#lightNovelNoiBatTrack');
+            hien_thi_danh_sach_sach_track(tatCaSach.filter(s => s.the_loai === 'Kỹ năng sống' || s.the_loai === 'Kinh tế').slice(0, 10), '#kyNangYeuThichTrack');
+
+            // Auto-play function for horizontal carousels
+            function startTrackAutoPlay(trackId, interval_ms) {
+                const $track = $(trackId);
+                if (!$track.length || $track.children().length === 0) return null;
+                const cardW = $track.children().first().outerWidth(true) || 200;
+                let intv = setInterval(function() {
+                    const maxS = $track[0].scrollWidth - $track[0].clientWidth;
+                    const cur = $track.scrollLeft();
+                    if (cur >= maxS - 5) {
+                        $track.animate({ scrollLeft: 0 }, 800);
+                    } else {
+                        $track.animate({ scrollLeft: cur + cardW * 2 + 16 }, 800);
+                    }
+                }, interval_ms || 3500);
+                return intv;
+            }
+
+            let intervals = [
+                startTrackAutoPlay('#hotBooksTrack', 3000),
+                startTrackAutoPlay('#mangaMoiTrack', 3500),
+                startTrackAutoPlay('#lightNovelNoiBatTrack', 4000),
+                startTrackAutoPlay('#kyNangYeuThichTrack', 4000)
+            ];
+
+            $(document).on('mouseenter', '.hot-carousel-wrap, .sc-track-wrap', function() {
+                const idx = $('.hot-carousel-wrap, .sc-track-wrap').index(this);
+                if (intervals[idx]) { clearInterval(intervals[idx]); intervals[idx] = null; }
+            }).on('mouseleave', '.hot-carousel-wrap, .sc-track-wrap', function() {
+                const idx = $('.hot-carousel-wrap, .sc-track-wrap').index(this);
+                const idMap = ['#hotBooksTrack', '#mangaMoiTrack', '#lightNovelNoiBatTrack', '#kyNangYeuThichTrack'];
+                if (idMap[idx] && !intervals[idx]) {
+                    const ms = idx === 0 ? 3000 : 3500 + (idx - 1) * 500;
+                    intervals[idx] = startTrackAutoPlay(idMap[idx], ms);
+                }
+            });
+
+            $(document).on('click', '.hot-arrow, .sc-arrow', function() {
+                const target = $(this).data('target');
+                const trackId = '#' + target + 'Track';
+                const $track = $(trackId);
+                if (!$track.length) return;
+                const cardW = $track.children().first().outerWidth(true) || 200;
+                const amt = cardW * 3 + 32;
+                const isPrev = $(this).hasClass('hot-prev') || $(this).hasClass('sc-prev');
+                $track.animate({ scrollLeft: $track.scrollLeft() + (isPrev ? -amt : amt) }, 500);
+            });
+
+            // ======== News Section ========
+            let htmlTin = '';
+            DU_LIEU_TIN_TUC.slice(0, 3).forEach(bv => {
+                htmlTin += '<div class="col-md-4"><div class="news-card" onclick="window.location.href=\'pages/tin-tuc.html?id='+bv.id+'\'"><div class="news-card-image"><img src="'+lay_anh(bv.anh)+'" alt="'+bv.tieu_de+'" style="width:100%;height:200px;object-fit:cover;display:block;"><span class="news-date">'+bv.ngay+'</span></div><div class="news-card-content"><h3>'+bv.tieu_de+'</h3><p>'+bv.tom_tat+'</p><span class="news-read-more">Đọc tiếp <i class="bi bi-arrow-right"></i></span></div></div></div>';
+            });
+            $('#tinTucHome').html(htmlTin);
+        });
+    </script>
+</body>
+</html>

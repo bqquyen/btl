@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh mục sách - Nhà Sách Mây</title>
+    <link rel="icon" href="../images/logos/logo.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/kieudang.css">
+</head>
+<body>
+<script>
+(function() {
+    if (localStorage.getItem('nhasachmay_darkmode') === 'true') {
+        document.body.classList.add('dark-mode');
+    }
+    document.body.classList.add('initialized');
+})();
+</script>
+<div class="page-loader"><div class="loader-spinner"></div></div>
+<div class="mobile-menu-overlay"></div>
+<div class="mobile-menu">
+    <div class="mobile-menu-header">
+        <div class="d-flex align-items-center gap-2">
+            <div class="logo-icon">M</div>
+            <span class="fw-bold" style="color:var(--blue-700);">Nhà Sách Mây</span>
+        </div>
+        <button class="mobile-menu-close">&times;</button>
+    </div>
+    <ul class="mobile-menu-list">
+        <li><a href="../index.html"><i class="bi bi-house-door"></i> Trang chủ</a></li>
+        <li><a href="sach.html"><i class="bi bi-book"></i> Danh mục sách</a></li>
+        <li><a href="tin-tuc.html"><i class="bi bi-newspaper"></i> Tin tức</a></li>
+        <li><a href="gioithieu.html"><i class="bi bi-info-circle"></i> Giới thiệu</a></li>
+        <li><a href="lienhe.html"><i class="bi bi-envelope"></i> Liên hệ</a></li>
+        <li><hr style="margin:8px 16px;border-color:var(--gray-200);"></li>
+        <li><a href="yeuthich.html"><i class="bi bi-heart"></i> Yêu thích</a></li>
+        <li><a href="giohang.html"><i class="bi bi-cart"></i> Giỏ hàng</a></li>
+        <li><a href="dangnhap.html"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a></li>
+        <li><a href="dangky.html"><i class="bi bi-person-plus"></i> Đăng ký</a></li>
+    </ul>
+</div>
+<header>
+    <div class="container">
+        <div class="header-main">
+            <a href="../index.html" class="logo-link">
+                <img src="../images/logos/logo.png" alt="Nhà Sách Mây" style="height:auto;max-height:120px;width:auto;">
+            </a>
+            <div class="search-container">
+                <form class="search-form">
+                    <input type="text" class="search-input" placeholder="Tìm kiếm sách..." autocomplete="off">
+                    <button class="search-btn" type="submit"><i class="bi bi-search"></i><span>Tìm</span></button>
+                </form>
+                <div class="search-suggestions"></div>
+            </div>
+            <button class="mobile-toggle"><i class="bi bi-list"></i></button>
+            <div class="header-actions">
+                    <button class="btn-dark-mode" id="btnDarkMode" title="Dark Mode">
+                        <i class="bi bi-moon-stars"></i>
+                    </button>
+                <a href="giohang.html"><i class="bi bi-cart" style="position:relative;"><span class="cart-badge" style="display:none;">0</span></i><span class="action-label">Giỏ hàng</span></a>
+                <a href="dangnhap.html"><i class="bi bi-box-arrow-in-right"></i><span class="action-label">Đăng nhập</span></a>
+                <a href="dangky.html"><i class="bi bi-person-plus"></i><span class="action-label">Đăng ký</span></a>
+            </div>
+        </div>
+    </div>
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a class="nav-link" href="../index.html">Trang chủ</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link active" href="sach.html">Danh mục sách</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="sach.html?theLoai=Manga"><i class="bi bi-bookmark-star"></i> Manga</a>
+                        <a class="dropdown-item" href="sach.html?theLoai=Light+Novel"><i class="bi bi-bookmark-heart"></i> Light Novel</a>
+                        <a class="dropdown-item" href="sach.html?theLoai=Văn+học"><i class="bi bi-bookmark"></i> Văn học</a>
+                        <a class="dropdown-item" href="sach.html?theLoai=Kỹ+năng+sống"><i class="bi bi-bookmark-check"></i> Kỹ năng sống</a>
+                        <a class="dropdown-item" href="sach.html?theLoai=Kinh+tế"><i class="bi bi-bookmark-plus"></i> Kinh tế</a>
+                    </div>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="tin-tuc.html">Tin tức</a></li>
+                <li class="nav-item"><a class="nav-link" href="gioithieu.html">Giới thiệu</a></li>
+                <li class="nav-item"><a class="nav-link" href="lienhe.html">Liên hệ</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+<div class="breadcrumb-area">
+    <div class="container">
+        <ul class="breadcrumb">
+            <li><a href="../index.html">Trang chủ</a></li>
+            <li class="active" id="breadcrumbCurrent">Danh mục sách</li>
+        </ul>
+    </div>
+</div>
+<main>
+    <section class="section-wrapper">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="filter-card">
+                        <div class="filter-title"><i class="bi bi-funnel"></i> Bộ lọc</div>
+                        <div class="filter-section">
+                            <div class="filter-subtitle">Thể loại</div>
+                            <div class="form-check"><input class="form-check-input filter-theloai" type="checkbox" value="Manga" id="flManga"><label class="form-check-label" for="flManga">Manga</label></div>
+                            <div class="form-check"><input class="form-check-input filter-theloai" type="checkbox" value="Light Novel" id="flLightNovel"><label class="form-check-label" for="flLightNovel">Light Novel</label></div>
+                            <div class="form-check"><input class="form-check-input filter-theloai" type="checkbox" value="Văn học" id="flVanHoc"><label class="form-check-label" for="flVanHoc">Văn học</label></div>
+                            <div class="form-check"><input class="form-check-input filter-theloai" type="checkbox" value="Kỹ năng sống" id="flKyNang"><label class="form-check-label" for="flKyNang">Kỹ năng sống</label></div>
+                            <div class="form-check"><input class="form-check-input filter-theloai" type="checkbox" value="Kinh tế" id="flKinhTe"><label class="form-check-label" for="flKinhTe">Kinh tế</label></div>
+                        </div>
+                        <div class="filter-section">
+                            <div class="filter-subtitle">Khoảng giá</div>
+                            <div class="form-check"><input class="form-check-input filter-gia" type="radio" name="priceRange" value="all" id="prAll" checked><label class="form-check-label" for="prAll">Tất cả</label></div>
+                            <div class="form-check"><input class="form-check-input filter-gia" type="radio" name="priceRange" value="0-50000" id="pr1"><label class="form-check-label" for="pr1">Dưới 50.000₫</label></div>
+                            <div class="form-check"><input class="form-check-input filter-gia" type="radio" name="priceRange" value="50000-100000" id="pr2"><label class="form-check-label" for="pr2">50.000₫ - 100.000₫</label></div>
+                            <div class="form-check"><input class="form-check-input filter-gia" type="radio" name="priceRange" value="100000-999999" id="pr3"><label class="form-check-label" for="pr3">Trên 100.000₫</label></div>
+                        </div>
+                        <div class="filter-section">
+                            <div class="filter-subtitle">Đánh giá</div>
+                            <div class="form-check"><input class="form-check-input filter-rating" type="checkbox" value="5" id="rt5"><label class="form-check-label" for="rt5">★★★★★ 5 sao</label></div>
+                            <div class="form-check"><input class="form-check-input filter-rating" type="checkbox" value="4" id="rt4"><label class="form-check-label" for="rt4">★★★★☆ 4 sao+</label></div>
+                        </div>
+                        <button class="btn btn-primary w-100 mt-3" onclick="window.xoaBoLoc()"><i class="bi bi-x-circle"></i> Xóa bộ lọc</button>
+                    </div>
+                </div>
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <label class="text-muted small">Sắp xếp:</label>
+                            <select class="form-select form-select-sm" id="sapXep" style="width:auto;">
+                                <option value="newest">Mới nhất</option>
+                                <option value="popular">Phổ biến nhất</option>
+                                <option value="price-low">Giá thấp đến cao</option>
+                                <option value="price-high">Giá cao đến thấp</option>
+                                <option value="rating">Đánh giá cao nhất</option>
+                            </select>
+                        </div>
+                        <div class="text-muted small">Hiển thị <strong id="soLuongSach">0</strong> sản phẩm</div>
+                    </div>
+                    <div class="product-grid" id="danhSachSanPham"><div class="spinner" style="grid-column:1/-1;"></div></div>
+                    <div class="pagination-wrap" id="paginationWrap"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-brand"><img src="../images/logos/logo.png" alt="Nhà Sách Mây" style="height:120px;width:auto;display:block;"></div>
+                <p class="footer-desc">Cửa hàng sách và truyện tranh online dành cho giới trẻ.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Danh mục</h4>
+                <ul>
+                    <li><a href="sach.html?theLoai=Manga"><i class="bi bi-chevron-right"></i> Manga</a></li>
+                    <li><a href="sach.html?theLoai=Light+Novel"><i class="bi bi-chevron-right"></i> Light Novel</a></li>
+                    <li><a href="sach.html?theLoai=Văn+học"><i class="bi bi-chevron-right"></i> Văn học</a></li>
+                    <li><a href="sach.html?theLoai=Kỹ+năng+sống"><i class="bi bi-chevron-right"></i> Kỹ năng sống</a></li>
+                    <li><a href="sach.html?theLoai=Kinh+tế"><i class="bi bi-chevron-right"></i> Kinh tế</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Về chúng tôi</h4>
+                <ul>
+                    <li><a href="gioithieu.html"><i class="bi bi-chevron-right"></i> Giới thiệu</a></li>
+                    <li><a href="tin-tuc.html"><i class="bi bi-chevron-right"></i> Tin tức</a></li>
+                    <li><a href="lienhe.html"><i class="bi bi-chevron-right"></i> Liên hệ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Hỗ trợ</h4>
+                <ul><li><a href="#"><i class="bi bi-chevron-right"></i> Trung tâm trợ giúp</a></li><li><a href="#"><i class="bi bi-chevron-right"></i> Hướng dẫn mua hàng</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Liên hệ</h4>
+                <ul>
+                    <li><a href="#"><i class="bi bi-geo-alt"></i> 123 Nguyễn Huệ, Q.1, TP.HCM</a></li>
+                    <li><a href="tel:19001234"><i class="bi bi-telephone"></i> 1900 1234</a></li>
+                    <li><a href="mailto:info@nhasachmay.vn"><i class="bi bi-envelope"></i> info@nhasachmay.vn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>&copy; 2026 Nhà Sách Mây. Mọi quyền được bảo lưu.</span></div>
+    </div>
+</footer>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>DUONG_DAN_GOC = '../';</script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script>
+$(document).ready(function() {
+        const ITEMS_PER_PAGE = 10;
+        let books = DU_LIEU_SACH;
+        let currentPage = 1;
+        let filteredBooks = [];
+        let currentTheLoai = null;
+        
+        hien_thi_sach();
+        
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                theLoai: params.get('theLoai'),
+                tuKhoa: params.get('tuKhoa')
+            };
+        }
+        
+        function hien_thi_sach() {
+            let sachLoc = [...books];
+            const urlParams = getUrlParams();
+            
+            // Lọc theo thể loại từ URL
+            if (urlParams.theLoai) {
+                sachLoc = sachLoc.filter(s => s.the_loai === urlParams.theLoai);
+                currentTheLoai = urlParams.theLoai;
+            }
+            
+            // Lọc theo từ khoá
+            if (urlParams.tuKhoa) {
+                const tuKhoa = urlParams.tuKhoa.toLowerCase().trim();
+                sachLoc = sachLoc.filter(s => 
+                    s.tieu_de.toLowerCase().includes(tuKhoa) ||
+                    s.tac_gia.toLowerCase().includes(tuKhoa) ||
+                    s.the_loai.toLowerCase().includes(tuKhoa)
+                );
+                $('#breadcrumbCurrent').text('Kết quả tìm kiếm: "' + urlParams.tuKhoa + '"');
+            }
+            
+            // Lọc theo checkbox thể loại
+            $('.filter-theloai:checked').each(function() {
+                const val = $(this).val();
+                sachLoc = sachLoc.filter(s => s.the_loai === val);
+            });
+            
+            // Lọc theo giá
+            const giaChecked = $('.filter-gia:checked').val();
+            if (giaChecked && giaChecked !== 'all') {
+                const parts = giaChecked.split('-');
+                const minG = parseInt(parts[0]);
+                const maxG = parseInt(parts[1]);
+                sachLoc = sachLoc.filter(s => s.gia >= minG && s.gia <= maxG);
+            }
+            
+            // Lọc theo rating
+            $('.filter-rating:checked').each(function() {
+                const val = parseInt($(this).val());
+                sachLoc = sachLoc.filter(s => s.danh_gia >= val);
+            });
+            
+            // Sắp xếp
+            const sapXep = $('#sapXep').val();
+            switch (sapXep) {
+                case 'newest': break;
+                case 'popular': sachLoc.sort((a, b) => b.ban_chay - a.ban_chay); break;
+                case 'price-low': sachLoc.sort((a, b) => a.gia - b.gia); break;
+                case 'price-high': sachLoc.sort((a, b) => b.gia - a.gia); break;
+                case 'rating': sachLoc.sort((a, b) => b.danh_gia - a.danh_gia); break;
+            }
+            
+            filteredBooks = sachLoc;
+            currentPage = 1;
+            hien_thi_trang();
+        }
+        
+        function hien_thi_trang() {
+            const total = filteredBooks.length;
+            const totalPages = Math.ceil(total / ITEMS_PER_PAGE) || 1;
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const end = start + ITEMS_PER_PAGE;
+            const pageBooks = filteredBooks.slice(start, end);
+            
+            $('#soLuongSach').text(total);
+            hien_thi_danh_sach_sach(pageBooks, '#danhSachSanPham', true);
+            
+            // Phân trang
+            let phtml = '<ul class="pagination">';
+            phtml += '<li class="page-item' + (currentPage === 1 ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (currentPage - 1) + '"><i class="bi bi-chevron-left"></i></a></li>';
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
+                    phtml += '<li class="page-item' + (i === currentPage ? ' active' : '') + '"><a class="page-link" href="#" data-page="' + i + '">' + i + '</a></li>';
+                } else if (i === currentPage - 3 || i === currentPage + 3) {
+                    phtml += '<li class="page-item disabled"><a class="page-link" href="#">...</a></li>';
+                }
+            }
+            phtml += '<li class="page-item' + (currentPage === totalPages ? ' disabled' : '') + '"><a class="page-link" href="#" data-page="' + (currentPage + 1) + '"><i class="bi bi-chevron-right"></i></a></li>';
+            phtml += '</ul>';
+            $('#paginationWrap').html(phtml);
+        }
+        
+        $(document).on('click', '.page-link', function(e) {
+            e.preventDefault();
+            const page = parseInt($(this).data('page'));
+            if (!isNaN(page) && page > 0 && page <= Math.ceil(filteredBooks.length / ITEMS_PER_PAGE)) {
+                currentPage = page;
+                hien_thi_trang();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+        
+        $('#sapXep').change(hien_thi_sach);
+        $(document).on('change', '.filter-theloai, .filter-gia, .filter-rating', hien_thi_sach);
+        
+        window.xoaBoLoc = function() {
+            $('.filter-theloai').prop('checked', false);
+            $('.filter-rating').prop('checked', false);
+            $('#prAll').prop('checked', true);
+            $('#sapXep').val('newest');
+            hien_thi_sach();
+        };
+    });
+</script>
+</body>
+</html>

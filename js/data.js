@@ -1,0 +1,580 @@
+// Hàm lấy đường dẫn ảnh đúng (tự thêm tiền tố ../ nếu đang ở thư mục pages/)
+function lay_anh(duong_dan) {
+    var tien_to = (typeof DUONG_DAN_GOC !== 'undefined') ? DUONG_DAN_GOC : '';
+    return tien_to + duong_dan;
+}
+
+// Dữ liệu tất cả sách
+const DU_LIEU_SACH = [
+    // ---------- MANGA (10 cuốn) ----------
+    {
+        id: 1,
+        tieu_de: 'Chainsaw Man - Tập 1',
+        tac_gia: 'Tatsuki Fujimoto',
+        the_loai: 'Manga',
+        gia: 45000,
+        gia_goc: 55000,
+        danh_gia: 5,
+        danh_gia_so: 1256,
+        anh: 'images/books/manga/chainsaw-man-tap-1.png',
+        moi: true,
+        ban_chay: true,
+        mo_ta: 'Câu chuyện về Denji, một chàng trai trẻ hợp nhất với con quỷ cưa máy Pochita và trở thành Chainsaw Man, một thợ săn quỷ với sức mạnh phi thường.'
+    },
+    {
+        id: 2,
+        tieu_de: 'Jujutsu Kaisen - Tập 0',
+        tac_gia: 'Gege Akutami',
+        the_loai: 'Manga',
+        gia: 48000,
+        gia_goc: 58000,
+        danh_gia: 5,
+        danh_gia_so: 2341,
+        anh: 'images/books/manga/jujutsu-kaisen-tap-0.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Prequel của series Jujutsu Kaisen, kể về Yuta Okkotsu, một cậu bé bị nguyền rủa bởi linh hồn của người bạn thời thơ ấu.'
+    },
+    {
+        id: 3,
+        tieu_de: 'One Piece - Tập 100',
+        tac_gia: 'Eiichiro Oda',
+        the_loai: 'Manga',
+        gia: 52000,
+        gia_goc: 62000,
+        danh_gia: 5,
+        danh_gia_so: 5678,
+        anh: 'images/books/manga/one-piece-tap-100.png',
+        moi: true,
+        ban_chay: true,
+        mo_ta: 'Tập 100 đánh dấu cột mốc quan trọng khi băng Mũ Rơm tiến đến hòn đảo cuối cùng.'
+    },
+    {
+        id: 4,
+        tieu_de: 'Attack on Titan - Tập 34',
+        tac_gia: 'Hajime Isayama',
+        the_loai: 'Manga',
+        gia: 46000,
+        gia_goc: 55000,
+        danh_gia: 5,
+        danh_gia_so: 4567,
+        anh: 'images/books/manga/attack-on-titan-tap-34.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Tập cuối cùng của series Attack on Titan. Cuộc chiến cuối cùng giữa những người sống sót và Eren đã đến hồi kết.'
+    },
+    {
+        id: 5,
+        tieu_de: 'Spy x Family - Tập 9',
+        tac_gia: 'Tatsuya Endo',
+        the_loai: 'Manga',
+        gia: 42000,
+        gia_goc: 50000,
+        danh_gia: 5,
+        danh_gia_so: 3124,
+        anh: 'images/books/manga/spy-x-family-tap-9.png',
+        moi: true,
+        ban_chay: false,
+        mo_ta: 'Gia đình Forger tiếp tục những cuộc phiêu lưu mới. Loid nhận nhiệm vụ nguy hiểm.'
+    },
+    {
+        id: 6,
+        tieu_de: 'Demon Slayer - Tập 23',
+        tac_gia: 'Koyoharu Gotouge',
+        the_loai: 'Manga',
+        gia: 44000,
+        gia_goc: 53000,
+        danh_gia: 5,
+        danh_gia_so: 5234,
+        anh: 'images/books/manga/demon-slayer-tap-23.png',
+        moi: false,
+        ban_chay: false,
+        mo_ta: 'Trận chiến cuối cùng giữa các Thợ săn quỷ và Muzan Kibutsuji.'
+    },
+    {
+        id: 7,
+        tieu_de: 'Solo Leveling - Tập 1',
+        tac_gia: 'Chugong (giả tác)',
+        the_loai: 'Manga',
+        gia: 55000,
+        gia_goc: 68000,
+        danh_gia: 5,
+        danh_gia_so: 4123,
+        anh: 'images/books/manga/solo-leveling-tap-1.png',
+        moi: true,
+        ban_chay: true,
+        mo_ta: 'Sung Jinwoo, "kẻ săn quái yếu nhất", sau một biến cố đã trở thành người chơi duy nhất có thể "level up".'
+    },
+    {
+        id: 8,
+        tieu_de: 'Haikyu!! - Tập 45',
+        tac_gia: 'Haruichi Furudate',
+        the_loai: 'Manga',
+        gia: 43000,
+        gia_goc: 52000,
+        danh_gia: 5,
+        danh_gia_so: 2890,
+        anh: 'images/books/manga/haikyuu-tap-45.png',
+        moi: false,
+        ban_chay: false,
+        mo_ta: 'Hinata và Kageyama đối đầu nhau trong trận cầu lịch sử.'
+    },
+    {
+        id: 9,
+        tieu_de: 'Doraemon - Tập 20',
+        tac_gia: 'Fujiko F. Fujio',
+        the_loai: 'Manga',
+        gia: 35000,
+        gia_goc: 42000,
+        danh_gia: 5,
+        danh_gia_so: 8901,
+        anh: 'images/books/manga/doraemon-tap-20.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Doraemon cùng Nobita và những người bạn tiếp tục những cuộc phiêu lưu kỳ thú.'
+    },
+    {
+        id: 10,
+        tieu_de: 'Death Note - Tập 1 (Bản đặc biệt)',
+        tac_gia: 'Tsugumi Ohba',
+        the_loai: 'Manga',
+        gia: 65000,
+        gia_goc: 80000,
+        danh_gia: 5,
+        danh_gia_so: 3891,
+        anh: 'images/books/manga/death-note-tap-1.png',
+        moi: true,
+        ban_chay: false,
+        mo_ta: 'Light Yagami nhặt được cuốn sổ tử thần có khả năng giết người chỉ bằng cách viết tên vào đó.'
+    },
+
+    // ---------- LIGHT NOVEL (7 cuốn) ----------
+    {
+        id: 11,
+        tieu_de: 'Re:Zero - Tập 1',
+        tac_gia: 'Tappei Nagatsuki',
+        the_loai: 'Light Novel',
+        gia: 85000,
+        gia_goc: 100000,
+        danh_gia: 5,
+        danh_gia_so: 3456,
+        anh: 'images/books/ln/re-zero-tap-1.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Subaru Natsuki bất ngờ được triệu hồi đến thế giới khác. Cậu có khả năng "Return by Death".'
+    },
+    {
+        id: 12,
+        tieu_de: 'Sword Art Online - Tập 1: Aincrad',
+        tac_gia: 'Reki Kawahara',
+        the_loai: 'Light Novel',
+        gia: 78000,
+        gia_goc: 95000,
+        danh_gia: 4,
+        danh_gia_so: 4567,
+        anh: 'images/books/ln/sword-art-online-tap-1.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Người chơi bị mắc kẹt trong game và chỉ có cách vượt 100 tầng Aincrad để thoát ra.'
+    },
+    {
+        id: 13,
+        tieu_de: 'Overlord - Tập 1',
+        tac_gia: 'Kugane Maruyama',
+        the_loai: 'Light Novel',
+        gia: 82000,
+        gia_goc: 99000,
+        danh_gia: 5,
+        danh_gia_so: 2789,
+        anh: 'images/books/ln/overlord-tap-1.png',
+        moi: false,
+        ban_chay: false,
+        mo_ta: 'Momonga bị mắc kẹt trong game và trở thành pháp sư bất tử hùng mạnh ở thế giới mới.'
+    },
+    {
+        id: 14,
+        tieu_de: 'Classroom of the Elite - Tập 1',
+        tac_gia: 'Syougo Kinugasa',
+        the_loai: 'Light Novel',
+        gia: 75000,
+        gia_goc: 90000,
+        danh_gia: 4,
+        danh_gia_so: 3452,
+        anh: 'images/books/ln/classroom-of-the-elite-tap-1.png',
+        moi: true,
+        ban_chay: true,
+        mo_ta: 'Ayanokouji Kiyotaka, học sinh lớp D, che giấu khả năng thực sự của mình.'
+    },
+    {
+        id: 15,
+        tieu_de: 'Bakemonogatari - Tập 1',
+        tac_gia: 'Nisio Isin',
+        the_loai: 'Light Novel',
+        gia: 72000,
+        gia_goc: 88000,
+        danh_gia: 5,
+        danh_gia_so: 2567,
+        anh: 'images/books/ln/bakemonogatari.png',
+        moi: true,
+        ban_chay: false,
+        mo_ta: 'Koyomi Araragi gặp gỡ những cô gái mắc phải "quái bệnh" và giúp họ vượt qua.'
+    },
+    {
+        id: 16,
+        tieu_de: '86 - Tập 1',
+        tac_gia: 'Asato Asato',
+        the_loai: 'Light Novel',
+        gia: 79000,
+        gia_goc: 95000,
+        danh_gia: 5,
+        danh_gia_so: 2134,
+        anh: 'images/books/ln/86-tap-1.png',
+        moi: false,
+        ban_chay: false,
+        mo_ta: 'Cộng hòa San Magnolia sử dụng "drone" không người lái, nhưng thực chất là con người.'
+    },
+    {
+        id: 17,
+        tieu_de: 'Tensei Shitara Slime Datta Ken - Tập 1',
+        tac_gia: 'Fuse',
+        the_loai: 'Light Novel',
+        gia: 76000,
+        gia_goc: 92000,
+        danh_gia: 5,
+        danh_gia_so: 3456,
+        anh: 'images/books/ln/slime-tap-1.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Satoru Mikami chết và tái sinh thành slime, xây dựng quốc gia mới.'
+    },
+
+    // ---------- VĂN HỌC (7 cuốn) ----------
+    {
+        id: 18,
+        tieu_de: 'Nhà giả kim',
+        tac_gia: 'Paulo Coelho',
+        the_loai: 'Văn học',
+        gia: 68000,
+        gia_goc: 85000,
+        danh_gia: 5,
+        danh_gia_so: 6789,
+        anh: 'images/books/văn học/nha-gia-kim.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Santiago dấn thân vào hành trình tìm kho báu ở Kim Tự Tháp.'
+    },
+    {
+        id: 19,
+        tieu_de: 'Trăm năm cô đơn',
+        tac_gia: 'Gabriel García Márquez',
+        the_loai: 'Văn học',
+        gia: 95000,
+        gia_goc: 120000,
+        danh_gia: 5,
+        danh_gia_so: 4567,
+        anh: 'images/books/văn học/tram-nam-co-don.png',
+        moi: false,
+        ban_chay: false,
+        mo_ta: 'Kiệt tác văn học kể về dòng họ Buendía qua bảy thế hệ tại Macondo.'
+    },
+    {
+        id: 20,
+        tieu_de: 'Hoàng tử bé',
+        tac_gia: 'Antoine de Saint-Exupéry',
+        the_loai: 'Văn học',
+        gia: 35000,
+        gia_goc: 42000,
+        danh_gia: 5,
+        danh_gia_so: 8901,
+        anh: 'images/books/văn học/hoang-tu-be.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Câu chuyện về tình bạn và ý nghĩa cuộc sống.'
+    },
+    {
+        id: 21,
+        tieu_de: 'Cho tôi xin một vé đi tuổi thơ',
+        tac_gia: 'Nguyễn Nhật Ánh',
+        the_loai: 'Văn học',
+        gia: 55000,
+        gia_goc: 68000,
+        danh_gia: 5,
+        danh_gia_so: 7234,
+        anh: 'images/books/văn học/cho-toi-xin-mot-ve-di-tuoi-tho.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Câu chuyện về tuổi thơ của bốn đứa trẻ qua những trò nghịch ngợm đáng yêu.'
+    },
+    {
+        id: 22,
+        tieu_de: 'Rừng Na Uy',
+        tac_gia: 'Haruki Murakami',
+        the_loai: 'Văn học',
+        gia: 72000,
+        gia_goc: 88000,
+        danh_gia: 4,
+        danh_gia_so: 3456,
+        anh: 'images/books/văn học/rung-na-uy.png',
+        moi: false,
+        ban_chay: false,
+        mo_ta: 'Toru Watanabe nhớ lại những ngày đại học với mối tình đầy ám ảnh.'
+    },
+    {
+        id: 23,
+        tieu_de: 'Cây cam ngọt của tôi',
+        tac_gia: 'José Mauro de Vasconcelos',
+        the_loai: 'Văn học',
+        gia: 58000,
+        gia_goc: 72000,
+        danh_gia: 5,
+        danh_gia_so: 5678,
+        anh: 'images/books/văn học/cay-cam-ngot-cua-toi.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Câu chuyện cảm động về cậu bé Zezé và tình bạn với cây cam ngọt.'
+    },
+    {
+        id: 24,
+        tieu_de: 'Đắc nhân tâm',
+        tac_gia: 'Dale Carnegie',
+        the_loai: 'Văn học',
+        gia: 62000,
+        gia_goc: 75000,
+        danh_gia: 5,
+        danh_gia_so: 9012,
+        anh: 'images/books/văn học/dac-nhan-tam.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Cuốn sách kinh điển về nghệ thuật giao tiếp và chiếm cảm tình.'
+    },
+
+    // ---------- KỸ NĂNG SỐNG (5 cuốn) ----------
+    {
+        id: 25,
+        tieu_de: '7 thói quen của người thành đạt',
+        tac_gia: 'Stephen R. Covey',
+        the_loai: 'Kỹ năng sống',
+        gia: 85000,
+        gia_goc: 105000,
+        danh_gia: 5,
+        danh_gia_so: 7890,
+        anh: 'images/books/kns/7-thoi-quen-cua-ban-tre-thanh-dat.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: '7 thói quen cốt lõi giúp đạt hiệu quả tối đa trong công việc và cuộc sống.'
+    },
+    {
+        id: 26,
+        tieu_de: 'Atomic Habits - Thay đổi tí hon, kết quả bất ngờ',
+        tac_gia: 'James Clear',
+        the_loai: 'Kỹ năng sống',
+        gia: 95000,
+        gia_goc: 120000,
+        danh_gia: 5,
+        danh_gia_so: 6234,
+        anh: 'images/books/kns/atomic-habits.png',
+        moi: true,
+        ban_chay: true,
+        mo_ta: 'Thành công đến từ những thói quen nhỏ bé tích lũy mỗi ngày.'
+    },
+    {
+        id: 27,
+        tieu_de: 'Tư duy nhanh và chậm',
+        tac_gia: 'Daniel Kahneman',
+        the_loai: 'Kỹ năng sống',
+        gia: 88000,
+        gia_goc: 110000,
+        danh_gia: 5,
+        danh_gia_so: 4567,
+        anh: 'images/books/kns/tu-duy-nhanh-va-cham.png',
+        moi: false,
+        ban_chay: false,
+        mo_ta: 'Khám phá hai hệ thống tư duy: nhanh - trực giác và chậm - lý trí.'
+    },
+    {
+        id: 28,
+        tieu_de: 'Đọc vị bất kỳ ai',
+        tac_gia: 'David J. Lieberman',
+        the_loai: 'Kỹ năng sống',
+        gia: 58000,
+        gia_goc: 72000,
+        danh_gia: 4,
+        danh_gia_so: 3456,
+        anh: 'images/books/kns/doc-vi-bat-ki-ai.png',
+        moi: false,
+        ban_chay: false,
+        mo_ta: 'Kỹ thuật tâm lý để hiểu suy nghĩ, cảm xúc của người khác.'
+    },
+    {
+        id: 29,
+        tieu_de: 'Sức mạnh của thói quen',
+        tac_gia: 'Charles Duhigg',
+        the_loai: 'Kỹ năng sống',
+        gia: 75000,
+        gia_goc: 92000,
+        danh_gia: 5,
+        danh_gia_so: 5234,
+        anh: 'images/books/kns/suc-manh-cua-thoi-quen.png',
+        moi: false,
+        ban_chay: false,
+        mo_ta: 'Giải mã khoa học đằng sau thói quen và cách thay đổi chúng.'
+    },
+
+    // ---------- KINH TẾ (5 cuốn) ----------
+    {
+        id: 30,
+        tieu_de: 'Cha giàu cha nghèo',
+        tac_gia: 'Robert T. Kiyosaki',
+        the_loai: 'Kinh tế',
+        gia: 78000,
+        gia_goc: 95000,
+        danh_gia: 5,
+        danh_gia_so: 8901,
+        anh: 'images/books/kinh tế/cha-giau-cha-ngheo.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'So sánh tư duy của "Cha giàu" và "Cha nghèo" về tiền bạc và đầu tư.'
+    },
+    {
+        id: 31,
+        tieu_de: 'Tư duy kinh tế học',
+        tac_gia: 'Thomas Sowell',
+        the_loai: 'Kinh tế',
+        gia: 85000,
+        gia_goc: 105000,
+        danh_gia: 4,
+        danh_gia_so: 2345,
+        anh: 'images/books/kinh tế/tu-duy-kinh-te-hoc.png',
+        moi: false,
+        ban_chay: false,
+        mo_ta: 'Giải thích các nguyên lý kinh tế cơ bản dễ hiểu.'
+    },
+    {
+        id: 32,
+        tieu_de: 'Khởi nghiệp tinh gọn',
+        tac_gia: 'Eric Ries',
+        the_loai: 'Kinh tế',
+        gia: 72000,
+        gia_goc: 88000,
+        danh_gia: 5,
+        danh_gia_so: 3456,
+        anh: 'images/books/kinh tế/khoi-nghiep-tinh-gon.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: 'Phương pháp Lean Startup phát triển sản phẩm nhanh chóng và hiệu quả.'
+    },
+    {
+        id: 33,
+        tieu_de: 'Nghĩ giàu và làm giàu',
+        tac_gia: 'Napoleon Hill',
+        the_loai: 'Kinh tế',
+        gia: 62000,
+        gia_goc: 78000,
+        danh_gia: 5,
+        danh_gia_so: 6789,
+        anh: 'images/books/kinh tế/nghi-giau-va-lam-giau.png',
+        moi: false,
+        ban_chay: true,
+        mo_ta: '13 nguyên tắc để đạt thành công và giàu có.'
+    },
+    {
+        id: 34,
+        tieu_de: 'Từ tốt đến vĩ đại',
+        tac_gia: 'Jim Collins',
+        the_loai: 'Kinh tế',
+        gia: 92000,
+        gia_goc: 115000,
+        danh_gia: 5,
+        danh_gia_so: 4123,
+        anh: 'images/books/kinh tế/tu-tot-den-vi-dai.png',
+        moi: false,
+        ban_chay: false,
+        mo_ta: 'Phân tích những công ty vĩ đại để tìm ra công thức thành công.'
+    }
+];
+
+// Dữ liệu banner quảng cáo
+const DU_LIEU_BANNER = [
+    {
+        id: 1,
+        tieu_de: 'Manga Mới Phát Hành',
+        mo_ta: 'Khám phá những bộ manga hot nhất tháng này!',
+        tag: 'Giảm giá 20%',
+        anh: 'images/banners/banner1.png',
+        link: 'pages/sach.html?the_loai=Manga'
+    },
+    {
+        id: 2,
+        tieu_de: 'Light Novel Tuyển Chọn',
+        mo_ta: 'Bộ sưu tập Light Novel độc quyền tại Nhà Sách Mây.',
+        tag: 'Mua 2 tặng 1',
+        anh: 'images/banners/banner2.png',
+        link: 'pages/sach.html?the_loai=Light+Novel'
+    },
+    {
+        id: 3,
+        tieu_de: 'Sách Kỹ Năng - Đầu Tư Cho Tương Lai',
+        mo_ta: 'Top sách kỹ năng sống và kinh tế được yêu thích nhất.',
+        tag: 'Freeship',
+        anh: 'images/banners/banner3.png',
+        link: 'pages/sach.html?the_loai=Kỹ+năng+sống'
+    }
+];
+
+// Dữ liệu tin tức
+const DU_LIEU_TIN_TUC = [
+    {
+        id: 1,
+        tieu_de: 'Top 10 Manga nổi bật nhất tháng này',
+        tom_tat: 'Cùng điểm qua những bộ manga đang làm mưa làm gió tháng này.',
+        anh: 'images/news/1.png',
+        ngay: '2026-06-01',
+        tac_gia: 'Nhà Sách Mây',
+        noi_dung: 'Thị trường manga tháng này chứng kiến sự trở lại mạnh mẽ của các series đình đám như Chainsaw Man, Jujutsu Kaisen, One Piece...'
+    },
+    {
+        id: 2,
+        tieu_de: 'Top Light Novel đáng đọc nhất năm 2026',
+        tom_tat: 'Những tựa Light Novel được độc giả đánh giá cao nhất năm nay.',
+        anh: 'images/news/2.png',
+        ngay: '2026-05-28',
+        tac_gia: 'Nhà Sách Mây',
+        noi_dung: 'Light Novel ngày càng khẳng định vị thế trong lòng độc giả trẻ Việt Nam. Re:Zero dẫn đầu bảng xếp hạng.'
+    },
+    {
+        id: 3,
+        tieu_de: 'Sách kỹ năng cho sinh viên - Chuẩn bị cho tương lai',
+        tom_tat: 'Những cuốn sách kỹ năng thiết yếu mà mọi sinh viên nên đọc.',
+        anh: 'images/news/3.png',
+        ngay: '2026-05-20',
+        tac_gia: 'Nhà Sách Mây',
+        noi_dung: '"Atomic Habits" giúp xây dựng thói quen tốt, "7 thói quen của người thành đạt" định hình tư duy chiến lược.'
+    },
+    {
+        id: 4,
+        tieu_de: 'Xu hướng đọc sách năm 2026: Sách giấy vẫn chiếm ưu thế',
+        tom_tat: '72% độc giả trẻ Việt Nam vẫn ưa chuộng sách giấy.',
+        anh: 'images/news/4.png',
+        ngay: '2026-05-15',
+        tac_gia: 'Nhà Sách Mây',
+        noi_dung: 'Cảm giác cầm sách trên tay, lật từng trang giấy là trải nghiệm khó thay thế.'
+    },
+    {
+        id: 5,
+        tieu_de: 'Review: Chainsaw Man - Kiệt tác dark fantasy',
+        tom_tat: 'Phân tích chuyên sâu về Chainsaw Man.',
+        anh: 'images/news/5.png',
+        ngay: '2026-05-10',
+        tac_gia: 'Nhà Sách Mây',
+        noi_dung: 'Chainsaw Man mang đến tầng ý nghĩa sâu sắc về khát vọng, ước mơ và sự hy sinh.'
+    },
+    {
+        id: 6,
+        tieu_de: 'Khai trương chi nhánh mới: Nhà Sách Mây mở rộng không gian đọc',
+        tom_tat: 'Khai trương không gian đọc sách mới tại quận trung tâm.',
+        anh: 'images/news/6.png',
+        ngay: '2026-05-05',
+        tac_gia: 'Nhà Sách Mây',
+        noi_dung: 'Không gian 200m² thiết kế phong cách Nhật Bản hiện đại.'
+    }
+];

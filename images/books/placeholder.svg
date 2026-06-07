@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="260" viewBox="0 0 180 260">
+  <rect width="180" height="260" fill="#e8e8ee"/>
+  <rect x="10" y="10" width="160" height="240" rx="4" fill="#f5f5f8"/>
+  <text x="90" y="100" text-anchor="middle" font-family="Arial" font-size="40" fill="#b0b0be">📖</text>
+  <text x="90" y="160" text-anchor="middle" font-family="Arial" font-size="14" fill="#8e8e9e">Nhà Sách Mây</text>
+</svg>

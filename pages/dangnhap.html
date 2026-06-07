@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Đăng nhập - Nhà Sách Mây</title>
+    <link rel="icon" href="../images/logos/logo.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/kieudang.css">
+</head>
+<body>
+<script>
+(function() {
+    if (localStorage.getItem('nhasachmay_darkmode') === 'true') {
+        document.body.classList.add('dark-mode');
+    }
+})();
+</script>
+<div class="page-loader"><div class="loader-spinner"></div></div>
+<main>
+    <section class="section-wrapper" style="min-height:100vh;display:flex;align-items:center;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+                    <div class="bg-white p-4 rounded border" style="border-color:var(--gray-200);">
+                        <div class="text-center mb-4">
+                            <a href="../index.html" class="logo-link d-inline-flex mb-3"><img src="../images/logos/logo.png" alt="Nhà Sách Mây" style="height:auto;max-height:120px;width:auto;"></a>
+                            <h4 class="fw-bold" style="color:var(--blue-800);">Đăng nhập</h4>
+                            <p class="text-muted small">Đăng nhập để trải nghiệm tốt hơn</p>
+                        </div>
+                        <form id="loginForm" class="needs-validation">
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" required placeholder="email@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Mật khẩu</label>
+                                <div class="password-wrapper">
+                                    <input type="password" class="form-control" required placeholder="••••••••" minlength="8">
+                                    <button type="button" class="password-toggle bi bi-eye"></button>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check"><input class="form-check-input" type="checkbox" id="remember"><label class="form-check-label" for="remember">Ghi nhớ</label></div>
+                                <a href="#" class="small text-primary">Quên mật khẩu?</a>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100">Đăng nhập</button>
+                            <p class="text-center mt-3 mb-0 small">Chưa có tài khoản? <a href="dangky.html" class="fw-medium">Đăng ký ngay</a></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/app.js"></script>
+<script>
+$(document).ready(function() {
+    $('#loginForm').submit(function(e) {
+        e.preventDefault();
+        if (!kiem_tra_form(this)) return;
+        hien_thi_toast('success', 'Đăng nhập thành công', 'Chào mừng bạn quay trở lại!');
+        setTimeout(() => window.location.href = '../index.html', 1500);
+    });
+});
+</script>
+</body>
+</html>

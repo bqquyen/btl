@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Giới thiệu - Nhà Sách Mây</title>
+    <link rel="icon" href="../images/logos/logo.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/kieudang.css">
+</head>
+<body>
+<script>
+(function() {
+    if (localStorage.getItem('nhasachmay_darkmode') === 'true') {
+        document.body.classList.add('dark-mode');
+    }
+})();
+</script>
+<div class="page-loader"><div class="loader-spinner"></div></div>
+<div class="mobile-menu-overlay"></div>
+<div class="mobile-menu">
+    <div class="mobile-menu-header"><div class="d-flex align-items-center gap-2"><div class="logo-icon">M</div><span class="fw-bold" style="color:var(--blue-700);">Nhà Sách Mây</span></div><button class="mobile-menu-close">&times;</button></div>
+    <ul class="mobile-menu-list">
+        <li><a href="../index.html"><i class="bi bi-house-door"></i> Trang chủ</a></li>
+        <li><a href="sach.html"><i class="bi bi-book"></i> Danh mục sách</a></li>
+        <li><a href="tin-tuc.html"><i class="bi bi-newspaper"></i> Tin tức</a></li>
+        <li><a href="gioithieu.html"><i class="bi bi-info-circle"></i> Giới thiệu</a></li>
+        <li><a href="lienhe.html"><i class="bi bi-envelope"></i> Liên hệ</a></li>
+        <li><hr style="margin:8px 16px;border-color:var(--gray-200);"></li>
+        <li><a href="yeuthich.html"><i class="bi bi-heart"></i> Yêu thích</a></li>
+        <li><a href="giohang.html"><i class="bi bi-cart"></i> Giỏ hàng</a></li>
+        <li><a href="dangnhap.html"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a></li>
+        <li><a href="dangky.html"><i class="bi bi-person-plus"></i> Đăng ký</a></li>
+    </ul>
+</div>
+<header>
+    <div class="container"><div class="header-main">
+        <a href="../index.html" class="logo-link"><img src="../images/logos/logo.png" alt="Nhà Sách Mây" style="height:auto;max-height:120px;width:auto;"></a>
+        <div class="search-container"><form class="search-form"><input type="text" class="search-input" placeholder="Tìm kiếm..." autocomplete="off"><button class="search-btn" type="submit"><i class="bi bi-search"></i></button></form><div class="search-suggestions"></div></div>
+        <button class="mobile-toggle"><i class="bi bi-list"></i></button>
+        <div class="header-actions">
+                    <button class="btn-dark-mode" id="btnDarkMode" title="Dark Mode">
+                        <i class="bi bi-moon-stars"></i>
+                    </button>
+            <a href="giohang.html"><i class="bi bi-cart" style="position:relative;"><span class="cart-badge" style="display:none;">0</span></i><span class="action-label">Giỏ hàng</span></a>
+            <a href="dangnhap.html"><i class="bi bi-box-arrow-in-right"></i><span class="action-label">Đăng nhập</span></a>
+            <a href="dangky.html"><i class="bi bi-person-plus"></i><span class="action-label">Đăng ký</span></a>
+        </div>
+    </div></div>
+    <nav class="main-nav"><div class="container"><ul class="nav-menu">
+        <li class="nav-item"><a class="nav-link" href="../index.html">Trang chủ</a></li>
+        <li class="nav-item dropdown"><a class="nav-link" href="sach.html">Danh mục sách</a>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="sach.html?theLoai=Manga"><i class="bi bi-bookmark-star"></i> Manga</a>
+                <a class="dropdown-item" href="sach.html?theLoai=Light+Novel"><i class="bi bi-bookmark-heart"></i> Light Novel</a>
+                <a class="dropdown-item" href="sach.html?theLoai=Văn+học"><i class="bi bi-bookmark"></i> Văn học</a>
+                <a class="dropdown-item" href="sach.html?theLoai=Kỹ+năng+sống"><i class="bi bi-bookmark-check"></i> Kỹ năng sống</a>
+                <a class="dropdown-item" href="sach.html?theLoai=Kinh+tế"><i class="bi bi-bookmark-plus"></i> Kinh tế</a>
+            </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="tin-tuc.html">Tin tức</a></li>
+        <li class="nav-item"><a class="nav-link active" href="gioithieu.html">Giới thiệu</a></li>
+        <li class="nav-item"><a class="nav-link" href="lienhe.html">Liên hệ</a></li>
+    </ul></div></nav>
+</header>
+<div class="breadcrumb-area"><div class="container"><ul class="breadcrumb"><li><a href="../index.html">Trang chủ</a></li><li class="active">Giới thiệu</li></ul></div></div>
+<main>
+    <section class="section-wrapper">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <h1 class="fw-bold mb-4" style="color:var(--blue-800);font-size:2rem;">Về Nhà Sách Mây</h1>
+                    <h5 style="color:var(--blue-500);margin-bottom:20px;">Nơi sách và truyện tranh gặp gỡ giới trẻ Việt Nam</h5>
+                    <p style="line-height:1.8;color:var(--gray-700);">Nhà Sách Mây ra đời với sứ mệnh mang những tác phẩm sách và truyện tranh chất lượng nhất đến với độc giả trẻ Việt Nam. Là nền tảng sách điện tử và truyện tranh hàng đầu, chúng tôi mong muốn tạo ra một không gian đọc sách hiện đại, trẻ trung và đầy cảm hứng.</p>
+                    <p style="line-height:1.8;color:var(--gray-700);">Với 5 danh mục chính: Manga, Light Novel, Văn học, Kỹ năng sống và Kinh tế, Nhà Sách Mây hy vọng có thể đáp ứng mọi nhu cầu đọc sách đa dạng của bạn đọc trẻ, từ giải trí, học tập đến phát triển bản thân.</p>
+                    <div class="row g-4 mt-4">
+                        <div class="col-md-4"><div class="text-center p-4 bg-white rounded border" style="border-color:var(--gray-200);"><div style="width:56px;height:56px;background:linear-gradient(135deg,#4a90d9,#2b5ea7);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;"><i class="bi bi-book" style="font-size:1.5rem;color:white;"></i></div><h6 class="fw-bold">35+ Đầu sách</h6><small class="text-muted">Đa dạng thể loại</small></div></div>
+                        <div class="col-md-4"><div class="text-center p-4 bg-white rounded border" style="border-color:var(--gray-200);"><div style="width:56px;height:56px;background:linear-gradient(135deg,#ff8a5c,#ff6b35);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;"><i class="bi bi-truck" style="font-size:1.5rem;color:white;"></i></div><h6 class="fw-bold">Freeship</h6><small class="text-muted">Cho đơn trên 200.000₫</small></div></div>
+                        <div class="col-md-4"><div class="text-center p-4 bg-white rounded border" style="border-color:var(--gray-200);"><div style="width:56px;height:56px;background:linear-gradient(135deg,#2a9d8f,#21867a);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;"><i class="bi bi-shield-check" style="font-size:1.5rem;color:white;"></i></div><h6 class="fw-bold">Bảo hành</h6><small class="text-muted">Đổi trả 7 ngày</small></div></div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="bg-white p-4 rounded border" style="border-color:var(--gray-200);">
+                        <h5 class="fw-bold mb-3" style="color:var(--blue-800);">Thông tin liên hệ</h5>
+                        <div class="d-flex gap-3 mb-3"><i class="bi bi-geo-alt text-primary" style="font-size:1.2rem;"></i><div><small class="text-muted d-block">Địa chỉ</small><span>123 Nguyễn Huệ, Q.1, TP.HCM</span></div></div>
+                        <div class="d-flex gap-3 mb-3"><i class="bi bi-telephone text-primary" style="font-size:1.2rem;"></i><div><small class="text-muted d-block">Điện thoại</small><span>1900 1234</span></div></div>
+                        <div class="d-flex gap-3 mb-3"><i class="bi bi-envelope text-primary" style="font-size:1.2rem;"></i><div><small class="text-muted d-block">Email</small><span>info@nhasachmay.vn</span></div></div>
+                        <div class="d-flex gap-3"><i class="bi bi-clock text-primary" style="font-size:1.2rem;"></i><div><small class="text-muted d-block">Giờ làm việc</small><span>8:00 - 21:00 (T2 - CN)</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col"><div class="footer-brand"><img src="../images/logos/logo.png" alt="Nhà Sách Mây" style="height:120px;width:auto;display:block;"></div><p class="footer-desc">Cửa hàng sách và truyện tranh online dành cho giới trẻ.</p>
+                <div class="footer-social"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-youtube"></i></a></div></div>
+            <div class="footer-col"><h4>Danh mục</h4><ul><li><a href="sach.html?theLoai=Manga"><i class="bi bi-chevron-right"></i> Manga</a></li><li><a href="sach.html?theLoai=Light+Novel"><i class="bi bi-chevron-right"></i> Light Novel</a></li><li><a href="sach.html?theLoai=Văn+học"><i class="bi bi-chevron-right"></i> Văn học</a></li><li><a href="sach.html?theLoai=Kỹ+năng+sống"><i class="bi bi-chevron-right"></i> Kỹ năng sống</a></li><li><a href="sach.html?theLoai=Kinh+tế"><i class="bi bi-chevron-right"></i> Kinh tế</a></li></ul></div>
+            <div class="footer-col"><h4>Về chúng tôi</h4><ul><li><a href="gioithieu.html"><i class="bi bi-chevron-right"></i> Giới thiệu</a></li><li><a href="tin-tuc.html"><i class="bi bi-chevron-right"></i> Tin tức</a></li><li><a href="lienhe.html"><i class="bi bi-chevron-right"></i> Liên hệ</a></li></ul></div>
+            <div class="footer-col"><h4>Hỗ trợ</h4><ul><li><a href="#"><i class="bi bi-chevron-right"></i> Trung tâm trợ giúp</a></li><li><a href="#"><i class="bi bi-chevron-right"></i> Hướng dẫn mua hàng</a></li></ul></div>
+            <div class="footer-col"><h4>Liên hệ</h4><ul><li><a href="#"><i class="bi bi-geo-alt"></i> 123 Nguyễn Huệ, Q.1</a></li><li><a href="tel:19001234"><i class="bi bi-telephone"></i> 1900 1234</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><span>&copy; 2026 Nhà Sách Mây.</span></div>
+    </div>
+</footer>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
