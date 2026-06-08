@@ -144,16 +144,12 @@ function sapXepSanPham(sapXepTheo) {
 
 // Hàm này khởi tạo sự kiện tìm kiếm: kiểm tra form submit và nhập liệu
 function khoiTaoOtimKiem() {
-    $(document).on('submit', 'form', function(e) {
+    // Chỉ xử lý các form không phải .search-form (vì app.js đã xử lý search-form)
+    $(document).on('submit', 'form:not(.search-form)', function(e) {
         const tuTimKiem = $(this).find('input[type="search"]').val();
-        if (!tuTimKiem.trim()) {
+        if (!tuTimKiem || !tuTimKiem.trim()) {
             e.preventDefault();
             hienThiThongBao('Vui lòng nhập từ khóa tìm kiếm', 'warning');
-        }
-    });
-    $(document).on('keyup', 'input[type="search"]', function() {
-        const tuKhoa = $(this).val();
-        if (tuKhoa.length > 2) {
         }
     });
 }

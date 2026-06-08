@@ -205,11 +205,9 @@ function gan_kiem_tra_mat_khau(bo_chon_input) {
     $(bo_chon_input).on('input', function() {
         var mk = $(this).val();
         var $wrapper = $(this).closest('.password-wrapper');
-        var $bar = $wrapper.find('.pw-strength-bar');
-        var $label = $wrapper.find('.pw-strength-label');
-        var $container = $wrapper.find('.pw-strength-container');
+        var $container = $wrapper.next('.pw-strength-container');
         if ($container.length === 0) {
-            $wrapper.append(
+            $wrapper.after(
                 '<div class="pw-strength-container" style="margin-top:8px;">' +
                     '<div class="pw-strength-bar-bg">' +
                         '<div class="pw-strength-bar" style="width:0%;background:transparent;"></div>' +
@@ -217,10 +215,11 @@ function gan_kiem_tra_mat_khau(bo_chon_input) {
                     '<span class="pw-strength-label" style="font-size:0.75rem;font-weight:600;"></span>' +
                 '</div>'
             );
+            $container = $wrapper.next('.pw-strength-container');
         }
         var ket_qua = kiem_tra_do_manh_mat_khau(mk);
-        $bar = $wrapper.find('.pw-strength-bar');
-        $label = $wrapper.find('.pw-strength-label');
+        var $bar = $container.find('.pw-strength-bar');
+        var $label = $container.find('.pw-strength-label');
         if (mk.length === 0) {
             $bar.css({ width: '0%', background: 'transparent' });
             $label.text('');
@@ -237,7 +236,7 @@ function gan_kiem_tra_email(bo_chon_input) {
         var $input = $(this);
         var gia_tri = $input.val().trim();
         $input.removeClass('is-invalid');
-        $input.siblings('.invalid-feedback-email').remove();
+        $input.siblings('.invalid-feedback').remove();
         if (gia_tri.length > 0) {
             var regex_email = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
             if (!regex_email.test(gia_tri)) {
@@ -257,7 +256,7 @@ function gan_kiem_tra_sdt(bo_chon_input) {
         gia_tri = gia_tri.replace(/[^0-9]/g, '');
         $input.val(gia_tri);
         $input.removeClass('is-invalid');
-        $input.siblings('.invalid-feedback-phone').remove();
+        $input.siblings('.invalid-feedback').remove();
         if (gia_tri.length > 0 && gia_tri.length !== 10) {
             $input.addClass('is-invalid');
             $input.after('<div class="invalid-feedback invalid-feedback-phone">Số điện thoại phải đúng 10 số</div>');
@@ -271,7 +270,7 @@ function gan_kiem_tra_ten(bo_chon_input) {
         var $input = $(this);
         var gia_tri = $input.val().trim();
         $input.removeClass('is-invalid');
-        $input.siblings('.invalid-feedback-name').remove();
+        $input.siblings('.invalid-feedback').remove();
         if (gia_tri.length > 0) {
             var regex_ten = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ\s'-]+$/;
             if (!regex_ten.test(gia_tri)) {
@@ -375,9 +374,20 @@ function kiem_tra_form(bo_chon) {
                 hop_le = false;
             }
         }
-        if ($input.attr('type') === 'text' && gia_tri && ($input.closest('#registerForm').length > 0 || $input.closest('#contactForm').length > 0 || $input.closest('#checkoutForm').length > 0)) {
+        if ($input.attr('type') === 'text' && gia_tri && ($input.closest('#contactForm').length > 0 || $input.closest('#checkoutForm').length > 0)) {
             var regex_ten = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ\s'-]+$/;
             if (!regex_ten.test(gia_tri)) {
+                $input.addClass('is-invalid');
+                if ($input.siblings('.invalid-feedback-name').length === 0) {
+                    $input.after('<div class="invalid-feedback invalid-feedback-name">Tên không được chứa ký tự đặc biệt hoặc số</div>');
+                }
+                hop_le = false;
+            }
+        }
+        if ($input.attr('type') === 'text' && gia_tri && $input.closest('#registerForm').length > 0) {
+            var regex_ten = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ\s'-]+$/;
+            var $lastNameInput = $('#registerForm input[type="text"]').last();
+            if ($input.is($lastNameInput) && !regex_ten.test(gia_tri)) {
                 $input.addClass('is-invalid');
                 if ($input.siblings('.invalid-feedback-name').length === 0) {
                     $input.after('<div class="invalid-feedback invalid-feedback-name">Tên không được chứa ký tự đặc biệt hoặc số</div>');
@@ -510,11 +520,11 @@ $(document).ready(function() {
     // Tự động giới hạn ký tự nhập liệu trên các ô input
     tu_dong_gioi_han_50_ky_tu();
     // Gán sự kiện kiểm tra mật khẩu, email, tên và xác nhận mật khẩu
-    gan_kiem_tra_mat_khau('input[type="password"]');
+    gan_kiem_tra_mat_khau('#registerForm input[type="password"]');
     gan_kiem_tra_email('input[type="email"]');
     gan_kiem_tra_sdt('input[type="tel"]');
     gan_kiem_tra_xac_nhan_mat_khau();
-    $('#registerForm input[type="text"]').each(function() {
+    $('#registerForm input[type="text"]').last().each(function() {
         gan_kiem_tra_ten(this);
     });
     $('#contactForm input[type="text"]').each(function() {
@@ -628,7 +638,7 @@ $(document).ready(function() {
         e.preventDefault();
         const tu_khoa = $(this).find('.search-input').val().trim();
         if (tu_khoa) {
-            const duongDanGoc = DUONG_DAN_GOC === '' ? '' : DUONG_DAN_GOC;
+            const duongDanGoc = DUONG_DAN_GOC === '' ? 'pages/' : DUONG_DAN_GOC;
             window.location.href = duongDanGoc + 'sach.html?tuKhoa=' + encodeURIComponent(tu_khoa);
         }
     });
