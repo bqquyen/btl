@@ -129,15 +129,15 @@
 // Khi trang giỏ hàng đã sẵn sàng, hiển thị danh sách sản phẩm và thiết lập các sự kiện
 $(document).ready(function() {
     // Gọi hàm hiển thị danh sách sản phẩm trong giỏ hàng
-    renderCart();
+    hien_thi_gio_hang();
     
-    function renderCart() {
+    function hien_thi_gio_hang() {
         const gio = lay_gio_hang();
         const $tbody = $('#cartItems');
         
         if (gio.length === 0) {
             $tbody.html('<tr><td colspan="5" class="text-center py-5"><i class="bi bi-bag-x" style="font-size:3rem;color:var(--gray-300);"></i><p class="mt-2 text-muted">Giỏ hàng trống</p><a href="sach.html" class="btn btn-primary mt-2">Mua sắm ngay</a></td></tr>');
-            updateSummary(0);
+            cap_nhat_tong_ket(0);
             return;
         }
         
@@ -168,10 +168,10 @@ $(document).ready(function() {
             </tr>`;
         });
         $tbody.html(html);
-        updateSummary();
+        cap_nhat_tong_ket();
     }
     
-    function updateSummary(explicitTotal) {
+    function cap_nhat_tong_ket(explicitTotal) {
         const tong = (typeof explicitTotal !== 'undefined') ? explicitTotal : lay_gio_hang().reduce((s, i) => s + (i.gia * i.so_luong), 0);
         const phiVanChuyen = tong === 0 ? 0 : (tong >= 200000 ? 0 : 30000);
         $('#tamTinh').text(dinh_dang_tien(tong));
@@ -186,7 +186,7 @@ $(document).ready(function() {
         const item = gio.find(i => i.id === id);
         if (item && item.so_luong > 1) {
             cap_nhat_so_luong(id, item.so_luong - 1);
-            renderCart();
+            hien_thi_gio_hang();
         }
     });
     
@@ -197,7 +197,7 @@ $(document).ready(function() {
         const item = gio.find(i => i.id === id);
         if (item && item.so_luong < 99) {
             cap_nhat_so_luong(id, item.so_luong + 1);
-            renderCart();
+            hien_thi_gio_hang();
         }
     });
     
@@ -208,14 +208,14 @@ $(document).ready(function() {
         if (isNaN(v) || v < 1) v = 1;
         if (v > 99) v = 99;
         cap_nhat_so_luong(id, v);
-        renderCart();
+        hien_thi_gio_hang();
     });
     
     // Xử lý sự kiện xóa một sản phẩm khỏi giỏ hàng
     $(document).on('click', '.cart-remove', function() {
         const id = parseInt($(this).data('id'));
         xoa_khoi_gio(id);
-        renderCart();
+        hien_thi_gio_hang();
         hien_thi_toast('info', 'Đã xóa', 'Sản phẩm đã được xóa khỏi giỏ hàng.');
     });
     
@@ -225,7 +225,7 @@ $(document).ready(function() {
         if (confirm('Xóa tất cả sản phẩm trong giỏ hàng?')) {
             localStorage.setItem('nhasachmay_cart', '[]');
             cap_nhat_so_luong_gio();
-            renderCart();
+            hien_thi_gio_hang();
             hien_thi_toast('info', 'Đã xóa', 'Giỏ hàng đã được làm trống.');
         }
     });

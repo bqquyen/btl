@@ -121,7 +121,7 @@
                             <div class="form-check"><input class="form-check-input filter-rating" type="checkbox" value="5" id="rt5"><label class="form-check-label" for="rt5">★★★★★ 5 sao</label></div>
                             <div class="form-check"><input class="form-check-input filter-rating" type="checkbox" value="4" id="rt4"><label class="form-check-label" for="rt4">★★★★☆ 4 sao+</label></div>
                         </div>
-                        <button class="btn btn-primary w-100 mt-3" onclick="window.xoaBoLoc()"><i class="bi bi-x-circle"></i> Xóa bộ lọc</button>
+                        <button class="btn btn-primary w-100 mt-3" onclick="window.xoa_bo_loc()"><i class="bi bi-x-circle"></i> Xóa bộ lọc</button>
                     </div>
                 </div>
                 <div class="col-lg-9">
@@ -217,7 +217,7 @@
         let filteredBooks = [];
         let currentTheLoai = null;
         
-        function getUrlParams() {
+        function lay_tham_so_url_trang_sach() {
             const params = new URLSearchParams(window.location.search);
             return {
                 theLoai: params.get('theLoai'),
@@ -227,7 +227,7 @@
         
         // Hàm này khởi tạo dữ liệu từ URL: cập nhật dropdown thể loại, checkbox và breadcrumb tương ứng
         function khoi_tao_tu_url() {
-            const urlParams = getUrlParams();
+            const urlParams = lay_tham_so_url_trang_sach();
             
             if (urlParams.theLoai) {
                 // Set dropdown
@@ -246,7 +246,7 @@
         
         function hien_thi_sach() {
             let sachLoc = [...books];
-            const urlParams = getUrlParams();
+            const urlParams = lay_tham_so_url_trang_sach();
             
             // Lọc theo từ khoá
             if (urlParams.tuKhoa) {
@@ -384,7 +384,7 @@
             hien_thi_sach();
         });
         
-        window.xoaBoLoc = function() {
+        window.xoa_bo_loc = function() {
             $('.filter-theloai').prop('checked', false);
             $('.filter-rating').prop('checked', false);
             $('#prAll').prop('checked', true);

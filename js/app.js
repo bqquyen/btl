@@ -9,7 +9,7 @@ function dinh_dang_tien(so_tien) {
 
 // Hàm này tự động giới hạn độ dài nhập liệu của các ô input xuống tối đa 50 ký tự
 function tu_dong_gioi_han_50_ky_tu() {
-    $('input[type="text"], input[type="email"], input[type="password"], input[type="search"], input.search-input').each(function() {
+    $('input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="search"], input.search-input').each(function() {
         if (!$(this).attr('maxlength')) {
             $(this).attr('maxlength', '50');
         }
@@ -248,6 +248,23 @@ function gan_kiem_tra_email(bo_chon_input) {
     });
 }
 
+// Hàm này gán sự kiện kiểm tra số điện thoại realtime: chỉ cho nhập số và đúng 10 số
+function gan_kiem_tra_sdt(bo_chon_input) {
+    $(bo_chon_input).on('input', function() {
+        var $input = $(this);
+        var gia_tri = $input.val().trim();
+        // Chỉ cho phép nhập số
+        gia_tri = gia_tri.replace(/[^0-9]/g, '');
+        $input.val(gia_tri);
+        $input.removeClass('is-invalid');
+        $input.siblings('.invalid-feedback-phone').remove();
+        if (gia_tri.length > 0 && gia_tri.length !== 10) {
+            $input.addClass('is-invalid');
+            $input.after('<div class="invalid-feedback invalid-feedback-phone">Số điện thoại phải đúng 10 số</div>');
+        }
+    });
+}
+
 // Hàm này gán sự kiện kiểm tra tên người dùng, không cho phép chứa ký tự đặc biệt hoặc số
 function gan_kiem_tra_ten(bo_chon_input) {
     $(bo_chon_input).on('input', function() {
@@ -345,9 +362,9 @@ function kiem_tra_form(bo_chon) {
             }
         }
         if ($input.attr('type') === 'tel' && gia_tri) {
-            if (!/^[0-9]{10,11}$/.test(gia_tri.replace(/\s/g, ''))) {
+            if (!/^[0-9]{10}$/.test(gia_tri.replace(/\s/g, ''))) {
                 $input.addClass('is-invalid');
-                $input.after(`<div class="invalid-feedback">Số điện thoại không hợp lệ</div>`);
+                $input.after(`<div class="invalid-feedback">Số điện thoại phải đúng 10 số</div>`);
                 hop_le = false;
             }
         }
@@ -358,7 +375,7 @@ function kiem_tra_form(bo_chon) {
                 hop_le = false;
             }
         }
-        if ($input.attr('type') === 'text' && gia_tri && ($input.closest('#registerForm').length > 0 || $input.closest('#contactForm').length > 0)) {
+        if ($input.attr('type') === 'text' && gia_tri && ($input.closest('#registerForm').length > 0 || $input.closest('#contactForm').length > 0 || $input.closest('#checkoutForm').length > 0)) {
             var regex_ten = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂẾưăạảấầẩẫậắằẳẵặẹẻẽềềểếỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ\s'-]+$/;
             if (!regex_ten.test(gia_tri)) {
                 $input.addClass('is-invalid');
@@ -394,7 +411,7 @@ function hien_thi_danh_sach_sach(sach, bo_chon) {
                             ${s.ban_chay ? '<span class="product-badge hot">BÁN CHẠY</span>' : ''}
                         </div>
                     </div>
-                    <div class="product-info" onclick="window.location.href='${typeof DUONG_DAN_GOC !== 'undefined' ? '' : 'pages/'}chitietsach.html?id=${s.id}'">
+                    <div class="product-info" onclick="window.location.href='${DUONG_DAN_GOC === '' ? 'pages/' : ''}chitietsach.html?id=${s.id}'">
                     <span class="product-category">${s.the_loai}</span>
                     <h3 class="product-title">${s.tieu_de}</h3>
                     <p class="product-author">${s.tac_gia}</p>
@@ -408,7 +425,7 @@ function hien_thi_danh_sach_sach(sach, bo_chon) {
                     </p>
                     <p class="product-description">${s.mo_ta.substring(0, 80)}...</p>
                     <div class="product-actions">
-                        <button class="btn btn-view-detail" onclick="event.stopPropagation(); window.location.href='${typeof DUONG_DAN_GOC !== 'undefined' ? '' : 'pages/'}chitietsach.html?id=${s.id}'">
+                        <button class="btn btn-view-detail" onclick="event.stopPropagation(); window.location.href='${DUONG_DAN_GOC === '' ? 'pages/' : ''}chitietsach.html?id=${s.id}'">
                             <i class="bi bi-eye"></i> Xem
                         </button>
                         <button class="btn btn-add-cart" onclick="event.stopPropagation(); them_vao_gio(${s.id})">
@@ -422,7 +439,7 @@ function hien_thi_danh_sach_sach(sach, bo_chon) {
     $(bo_chon).html(html);
 }
 
-// Hàm này hiển thị danh sách sách dạng track (thanh trượt ngang) với dữ liệu nhân đôi để tạo hiệu ứng cuộn vô hạn
+// Hàm này hiển thị danh sách sách dạng track (thanh trượt ngang)
 function hien_thi_danh_sach_sach_track(sach, bo_chon) {
     let html = '';
     let sachNhanDoi = sach.concat(sach);
@@ -445,7 +462,7 @@ function hien_thi_danh_sach_sach_track(sach, bo_chon) {
                             ${s.ban_chay ? '<span class="product-badge hot">BÁN CHẠY</span>' : ''}
                         </div>
                     </div>
-                    <div class="track-card-info" onclick="window.location.href='${typeof DUONG_DAN_GOC !== 'undefined' ? '' : 'pages/'}chitietsach.html?id=${s.id}'">
+                    <div class="track-card-info" onclick="window.location.href='${DUONG_DAN_GOC === '' ? 'pages/' : ''}chitietsach.html?id=${s.id}'">
                     <span class="product-category">${s.the_loai}</span>
                     <h3 class="product-title">${s.tieu_de}</h3>
                     <p class="product-author">${s.tac_gia}</p>
@@ -458,7 +475,7 @@ function hien_thi_danh_sach_sach_track(sach, bo_chon) {
                         ${co_giam_gia ? `<span class="original-price">${dinh_dang_tien(s.gia_goc)}</span>` : ''}
                     </p>
                     <div class="product-actions">
-                        <button class="btn btn-view-detail" onclick="event.stopPropagation(); window.location.href='${typeof DUONG_DAN_GOC !== 'undefined' ? '' : 'pages/'}chitietsach.html?id=${s.id}'">
+                        <button class="btn btn-view-detail" onclick="event.stopPropagation(); window.location.href='${DUONG_DAN_GOC === '' ? 'pages/' : ''}chitietsach.html?id=${s.id}'">
                             <i class="bi bi-eye"></i> Xem
                         </button>
                         <button class="btn btn-add-cart" onclick="event.stopPropagation(); them_vao_gio(${s.id})">
@@ -495,11 +512,15 @@ $(document).ready(function() {
     // Gán sự kiện kiểm tra mật khẩu, email, tên và xác nhận mật khẩu
     gan_kiem_tra_mat_khau('input[type="password"]');
     gan_kiem_tra_email('input[type="email"]');
+    gan_kiem_tra_sdt('input[type="tel"]');
     gan_kiem_tra_xac_nhan_mat_khau();
     $('#registerForm input[type="text"]').each(function() {
         gan_kiem_tra_ten(this);
     });
     $('#contactForm input[type="text"]').each(function() {
+        gan_kiem_tra_ten(this);
+    });
+    $('#checkoutForm input[type="text"]').each(function() {
         gan_kiem_tra_ten(this);
     });
     // Ẩn loader khi trang đã load xong sau 300ms
@@ -572,7 +593,7 @@ $(document).ready(function() {
                 let html = '';
                 ket_qua.forEach(s => {
                     html += `
-                        <div class="suggestion-item" onclick="window.location.href='${typeof DUONG_DAN_GOC !== 'undefined' ? '' : 'pages/'}chitietsach.html?id=${s.id}'">
+                        <div class="suggestion-item" onclick="window.location.href='${DUONG_DAN_GOC === '' ? 'pages/' : ''}chitietsach.html?id=${s.id}'">
                             <img src="${lay_anh(s.anh)}" alt="${s.tieu_de}" class="suggestion-img">
                             <div class="suggestion-info">
                                 <h6>${s.tieu_de}</h6>
@@ -607,7 +628,7 @@ $(document).ready(function() {
         e.preventDefault();
         const tu_khoa = $(this).find('.search-input').val().trim();
         if (tu_khoa) {
-            const duongDanGoc = typeof DUONG_DAN_GOC !== 'undefined' ? DUONG_DAN_GOC : 'pages/';
+            const duongDanGoc = DUONG_DAN_GOC === '' ? '' : DUONG_DAN_GOC;
             window.location.href = duongDanGoc + 'sach.html?tuKhoa=' + encodeURIComponent(tu_khoa);
         }
     });
